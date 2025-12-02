@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Send Anonymous Message - Secret Snowdrop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Playfair Display', serif;
+            box-sizing: border-box;
+        }
+        .fancy-font {
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+        }
+        .script-font {
+            font-family: 'Dancing Script', cursive;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f2c2f 0%, #1a3c40 50%, #0f2c2f 100%);
+            background-image:
+                radial-gradient(circle at 20% 80%, rgba(220, 38, 38, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(5, 150, 105, 0.15) 0%, transparent 50%);
+            min-height: 100vh;
+        }
+        .snowflake {
+            position: fixed;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+            animation: fall linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+        .frosted-glass {
+            background: rgba(15, 23, 42, 0.85); /* Darker for better text contrast */
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(220, 38, 38, 0.3);
+        }
+        .christmas-red {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+        }
+        .christmas-green {
+            background: linear-gradient(135deg, #047857 0%, #065f46 100%);
+        }
+        .blinking-light {
+            animation: blink-lights 1.5s infinite step-end;
+        }
+        @keyframes blink-lights {
+            0%   { background-color: #facc15; }
+            33%  { background-color: #dc2626; }
+            66%  { background-color: #facc15; }
+            100% { background-color: #dc2626; }
+        }
+        
+        /* NEW: Improved text contrast for better readability */
+        .high-contrast-text {
+            color: #ffffff !important;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        .contrast-input {
+            background: rgba(30, 41, 59, 0.9) !important;
+            color: #f8fafc !important;
+            border-color: rgba(5, 150, 105, 0.4) !important;
+        }
+        
+        .contrast-input::placeholder {
+            color: rgba(248, 250, 252, 0.6) !important;
+        }
+        
+        /* Responsive font sizes */
+        @media (max-width: 330px) {
+            .responsive-text-xs {
+                font-size: 0.65rem !important;
+            }
+            .responsive-text-sm {
+                font-size: 0.75rem !important;
+            }
+            .responsive-text-base {
+                font-size: 0.875rem !important;
+            }
+            .responsive-text-lg {
+                font-size: 1rem !important;
+            }
+            .responsive-text-xl {
+                font-size: 1.125rem !important;
+            }
+            .responsive-text-2xl {
+                font-size: 1.25rem !important;
+            }
+            .responsive-text-3xl {
+                font-size: 1.5rem !important;
+            }
+            .responsive-text-4xl {
+                font-size: 1.75rem !important;
+            }
+            .responsive-text-5xl {
+                font-size: 2rem !important;
+            }
+        }
+        
+        /* Touch-friendly buttons */
+        .touch-button {
+            min-height: 44px;
+            min-width: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Improved input focus states */
+        .input-focus:focus {
+            outline: 2px solid #10b981 !important;
+            outline-offset: 2px !important;
+            border-color: #10b981 !important;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2) !important;
+        }
+        
+        /* Better textarea line height for readability */
+        .readable-textarea {
+            line-height: 1.6 !important;
+            letter-spacing: 0.01em !important;
+        }
+        
+        /* Responsive ornament adjustments */
+        @media (max-width: 330px) {
+            .fixed-ornaments {
+                display: none !important;
+            }
+        }
+        
+        /* Scrollbar styling */
+        .scrollbar-thin {
+            scrollbar-width: thin;
+            scrollbar-color: #dc2626 #1e293b;
+        }
+        .scrollbar-thin::-webkit-scrollbar {
+            width: 6px;
+        }
+        .scrollbar-thin::-webkit-scrollbar-track {
+            background: #1e293b;
+            border-radius: 3px;
+        }
+        .scrollbar-thin::-webkit-scrollbar-thumb {
+            background: #dc2626;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen text-white relative overflow-x-hidden">
+    <div id="snowflakes"></div>
+
+    <!-- Fixed ornaments (hidden on very small screens) -->
+    <div class="fixed-ornaments fixed top-5 left-5 w-6 h-6 rounded-full shadow-lg z-0 blinking-light" style="animation-delay: 0s"></div>
+    <div class="fixed-ornaments fixed top-10 right-5 w-4 h-4 rounded-full shadow-lg z-0 blinking-light" style="animation-delay: 0.5s"></div>
+    <div class="fixed-ornaments fixed bottom-10 left-10 w-8 h-8 rounded-full shadow-lg z-0 blinking-light" style="animation-delay: 1s"></div>
+
+    <div class="container mx-auto px-3 sm:px-4 py-4 sm:py-6 md:py-8 relative z-10">
+        <header class="text-center mb-4 sm:mb-6 md:mb-8">
+            <!-- Back Button -->
+            <a href="index.html" class="inline-block mb-3 sm:mb-4 md:mb-6 group">
+                <div class="flex items-center justify-center gap-2 frosted-glass rounded-full px-3 sm:px-4 md:px-6 py-2 sm:py-2.5 md:py-3 w-fit mx-auto transform transition-all duration-300 hover:scale-105 hover:shadow-lg active:scale-95">
+                    <i class="fas fa-arrow-left text-green-300 group-hover:text-green-400 transition-colors text-sm sm:text-base"></i>
+                    <span class="fancy-font responsive-text-sm sm:text-base text-white group-hover:text-green-200">Back to Create Link</span>
+                    <i class="fas fa-gift text-red-300 ml-1 sm:ml-2 text-sm sm:text-base group-hover:rotate-12 transition-transform"></i>
+                </div>
+            </a>
+
+            <!-- Main Title -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 md:gap-4 mb-3 sm:mb-4 md:mb-6">
+                <div class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full blinking-light flex items-center justify-center">
+                    <i class="fas fa-envelope text-white text-sm sm:text-lg md:text-xl"></i>
+                </div>
+                <h1 class="fancy-font responsive-text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-center text-white px-2">
+                    <span class="text-green-300">Send</span> 
+                    <span class="text-red-300">Festive</span> 
+                    <span class="text-amber-300">Message</span>
+                </h1>
+                <div class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full blinking-light flex items-center justify-center">
+                    <i class="fas fa-secret text-white text-sm sm:text-lg md:text-xl"></i>
+                </div>
+            </div>
+
+            <!-- User Info -->
+            <div id="userInfo" class="script-font responsive-text-base sm:text-lg md:text-xl text-white mb-3 sm:mb-4 md:mb-6 max-w-2xl mx-auto px-2">
+                <!-- Will be populated by JavaScript -->
+            </div>
+
+            <!-- Holiday Tagline -->
+            <div class="inline-flex items-center gap-2 bg-gradient-to-r from-red-900/30 via-green-900/30 to-red-900/30 rounded-full px-3 sm:px-4 md:px-6 py-1.5 sm:py-2 md:py-3 mb-4 sm:mb-5 md:mb-6 max-w-[95%] mx-auto">
+                <i class="fas fa-candy-cane text-red-400 text-sm sm:text-base"></i>
+                <span class="fancy-font responsive-text-xs sm:text-sm md:text-lg text-white whitespace-nowrap overflow-hidden text-ellipsis">
+                    Spread Holiday Cheer Anonymously!
+                </span>
+                <i class="fas fa-snowflake text-blue-300 text-sm sm:text-base"></i>
+            </div>
+        </header>
+
+        <main class="max-w-3xl mx-auto">
+            <!-- Message Form Card -->
+            <div class="frosted-glass rounded-xl sm:rounded-2xl md:rounded-3xl shadow-lg sm:shadow-xl md:shadow-2xl overflow-hidden border border-red-500/30 mb-4 sm:mb-6 md:mb-8">
+                <div class="p-3 sm:p-5 md:p-6 lg:p-8 relative z-10">
+                    <!-- Form Header -->
+                    <div class="text-center mb-4 sm:mb-5 md:mb-6">
+                        <div class="inline-flex items-center gap-2 christmas-red rounded-full px-3 sm:px-4 md:px-6 py-1.5 sm:py-2 mb-2 sm:mb-3 md:mb-4">
+                            <i class="fas fa-pen-fancy text-white text-sm sm:text-base"></i>
+                            <h2 class="fancy-font responsive-text-lg sm:text-xl md:text-2xl font-bold text-white">Your Anonymous Holiday Message</h2>
+                            <i class="fas fa-candy-cane text-white text-sm sm:text-base"></i>
+                        </div>
+                        <p class="text-white/90 italic responsive-text-sm sm:text-base mb-2">
+                            <i class="fas fa-star text-amber-300 mr-1 sm:mr-2"></i>
+                            Perfect for Secret Santa, holiday compliments, or festive wishes!
+                        </p>
+                    </div>
+
+                    <!-- Message Form -->
+                    <div id="messageForm">
+                        <!-- Textarea Container -->
+                        <div class="mb-4 sm:mb-6 md:mb-8">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-3 gap-2">
+                                <label class="fancy-font responsive-text-base sm:text-lg md:text-xl font-bold text-white flex items-center gap-1 sm:gap-2">
+                                    <i class="fas fa-edit text-green-300 text-sm sm:text-base"></i>
+                                    <span>Compose Your Message</span>
+                                </label>
+                                <div class="flex items-center gap-2 responsive-text-xs sm:text-sm text-white/80">
+                                    <i class="fas fa-snowflake text-blue-300"></i>
+                                    <span>100% Anonymous</span>
+                                </div>
+                            </div>
+                            
+                            <div class="relative">
+                                <textarea
+                                    id="messageText"
+                                    rows="6"
+                                    class="w-full px-3 sm:px-4 md:px-6 py-3 sm:py-4 md:py-5 rounded-lg sm:rounded-xl md:rounded-2xl contrast-input input-focus readable-textarea placeholder-white/60 resize-none italic responsive-text-sm sm:text-base md:text-lg leading-relaxed shadow-inner border-2 transition-all duration-200"
+                                    placeholder="🎄 Type your festive message here...
+
+❄️ Your identity remains anonymous...
+
+🎁 Spread holiday cheer & compliments...
+
+⭐ Kindness makes the best gift!"
+                                ></textarea>
+
+                                <!-- Corner ornaments (hidden on mobile) -->
+                                <div class="hidden sm:block absolute -top-2 -left-2 w-3 h-3 sm:w-4 sm:h-4 rounded-full blinking-light" style="animation-delay: 0.1s"></div>
+                                <div class="hidden sm:block absolute -top-2 -right-2 w-3 h-3 sm:w-4 sm:h-4 rounded-full blinking-light" style="animation-delay: 0.4s"></div>
+                                <div class="hidden sm:block absolute -bottom-2 -left-2 w-3 h-3 sm:w-4 sm:h-4 rounded-full blinking-light" style="animation-delay: 0.7s"></div>
+                                <div class="hidden sm:block absolute -bottom-2 -right-2 w-3 h-3 sm:w-4 sm:h-4 rounded-full blinking-light" style="animation-delay: 1.0s"></div>
+                            </div>
+                            
+                            <!-- Character Counter & Info -->
+                            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mt-3 gap-2">
+                                <div class="flex flex-wrap gap-2">
+                                    <div class="flex items-center gap-1 text-white/80 responsive-text-xs sm:text-sm">
+                                        <i class="fas fa-clock text-amber-300"></i>
+                                        <span class="fancy-font">30s cooldown</span>
+                                    </div>
+                                    <div class="flex items-center gap-1 text-white/80 responsive-text-xs sm:text-sm">
+                                        <i class="fas fa-shield-alt text-green-300"></i>
+                                        <span class="fancy-font">Encrypted</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <div id="charCount" class="text-white/90 responsive-text-xs sm:text-sm fancy-font px-2 sm:px-3 py-1 rounded-full bg-white/10">
+                                        <span class="text-amber-300">0</span>/1000
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="flex flex-col sm:flex-row gap-2 sm:gap-3 md:gap-4">
+                            <button
+                                onclick="sendMessage()"
+                                id="sendButton"
+                                class="touch-button flex-1 px-3 sm:px-4 md:px-6 lg:px-8 py-2.5 sm:py-3 md:py-4 christmas-red text-white font-bold rounded-lg sm:rounded-xl md:rounded-2xl hover:opacity-90 active:scale-95 transition-all duration-300 flex items-center justify-center gap-2 fancy-font responsive-text-sm sm:text-base md:text-lg shadow-lg active:shadow-md"
+                            >
+                                <i class="fas fa-paper-plane"></i>
+                                <span class="whitespace-nowrap">Send Anonymous Message</span>
+                                <i class="fas fa-gift"></i>
+                            </button>
+                            <button
+                                onclick="window.location.href = 'index.html'"
+                                class="touch-button px-3 sm:px-4 md:px-6 py-2.5 sm:py-3 md:py-4 frosted-glass text-white rounded-lg sm:rounded-xl md:rounded-2xl hover:bg-white/10 active:scale-95 transition-all duration-300 flex items-center justify-center gap-2 fancy-font responsive-text-sm sm:text-base shadow-lg active:shadow-md"
+                            >
+                                <i class="fas fa-plus text-green-300"></i>
+                                <span>Create Link</span>
+                                <i class="fas fa-tree text-green-400"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Success Message -->
+                    <div id="successMessage" class="hidden bg-gradient-to-r from-green-900/30 to-emerald-900/30 backdrop-blur-lg rounded-xl sm:rounded-2xl p-4 sm:p-6 md:p-8 mt-4 sm:mt-6 md:mt-8 border border-green-400/30">
+                        <div class="text-center">
+                            <div class="inline-flex items-center justify-center w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full bg-green-500/20 mb-3 sm:mb-4 md:mb-6">
+                                <i class="fas fa-check-circle text-green-400 text-2xl sm:text-3xl md:text-4xl"></i>
+                            </div>
+                            <h3 class="fancy-font responsive-text-xl sm:text-2xl md:text-3xl font-bold text-white mb-3 sm:mb-4 md:mb-6">
+                                <span class="text-green-300">Message Delivered!</span>
+                                <i class="fas fa-gift ml-2 text-red-400"></i>
+                            </h3>
+                            <p class="text-white/90 italic responsive-text-sm sm:text-base md:text-lg mb-4 sm:mb-5 md:mb-6 px-2">
+                                Your festive message has been delivered anonymously!
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-2 sm:gap-3 md:gap-4 justify-center">
+                                <button
+                                    onclick="resetForm()"
+                                    class="touch-button px-3 sm:px-4 md:px-6 py-2 sm:py-2.5 md:py-3 frosted-glass hover:bg-white/10 text-white rounded-lg sm:rounded-xl transition-all duration-300 flex items-center justify-center gap-1 sm:gap-2 fancy-font responsive-text-sm sm:text-base group"
+                                >
+                                    <i class="fas fa-redo"></i>
+                                    <span>Send Another</span>
+                                </button>
+                                <button
+                                    onclick="window.location.href = 'index.html'"
+                                    class="touch-button px-3 sm:px-4 md:px-6 py-2 sm:py-2.5 md:py-3 christmas-red hover:opacity-90 text-white font-bold rounded-lg sm:rounded-xl transition-all duration-300 flex items-center justify-center gap-1 sm:gap-2 fancy-font responsive-text-sm sm:text-base"
+                                >
+                                    <i class="fas fa-link"></i>
+                                    <span>Create Link</span>
+                                    <i class="fas fa-star ml-1 text-amber-300"></i>
+                                </button>
+                            </div>
+                            <div class="mt-3 sm:mt-4 md:mt-6 text-white/70 responsive-text-xs sm:text-sm">
+                                <i class="fas fa-snowman mr-1"></i>
+                                Spread more holiday cheer!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 md:gap-6 mb-4 sm:mb-6 md:mb-8">
+                <div class="frosted-glass rounded-lg sm:rounded-xl md:rounded-2xl p-3 sm:p-4 md:p-6 transform hover:scale-105 transition-transform duration-300 active:scale-95">
+                    <div class="flex items-center gap-2 sm:gap-3 md:gap-4 mb-2 sm:mb-3 md:mb-4">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full christmas-red flex items-center justify-center">
+                            <i class="fas fa-user-secret text-white text-sm sm:text-base md:text-xl"></i>
+                        </div>
+                        <h4 class="fancy-font responsive-text-base sm:text-lg md:text-xl font-bold text-red-300">100% Anonymous</h4>
+                    </div>
+                    <p class="text-white/90 italic leading-relaxed responsive-text-xs sm:text-sm">
+                        <i class="fas fa-candy-cane text-red-400 mr-1 sm:mr-2"></i>
+                        No IP tracking, no cookies, no sign-in required.
+                    </p>
+                </div>
+                <div class="frosted-glass rounded-lg sm:rounded-xl md:rounded-2xl p-3 sm:p-4 md:p-6 transform hover:scale-105 transition-transform duration-300 active:scale-95">
+                    <div class="flex items-center gap-2 sm:gap-3 md:gap-4 mb-2 sm:mb-3 md:mb-4">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full christmas-green flex items-center justify-center">
+                            <i class="fas fa-shield-alt text-white text-sm sm:text-base md:text-xl"></i>
+                        </div>
+                        <h4 class="fancy-font responsive-text-base sm:text-lg md:text-xl font-bold text-green-300">Secure Delivery</h4>
+                    </div>
+                    <p class="text-white/90 italic leading-relaxed responsive-text-xs sm:text-sm">
+                        <i class="fas fa-gift text-green-400 mr-1 sm:mr-2"></i>
+                        Messages are wrapped securely with secret keys.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Festive Suggestions -->
+            <div class="frosted-glass rounded-lg sm:rounded-xl md:rounded-3xl p-3 sm:p-5 md:p-6 lg:p-8 mb-4 sm:mb-6 md:mb-8">
+                <h3 class="fancy-font responsive-text-lg sm:text-xl md:text-2xl font-bold text-white mb-3 sm:mb-4 md:mb-6 text-center">
+                    <i class="fas fa-lightbulb text-amber-300 mr-2"></i>
+                    Holiday Message Ideas
+                    <i class="fas fa-sleigh text-blue-300 ml-2"></i>
+                </h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3 md:gap-4">
+                    <div class="text-center p-2 sm:p-3 md:p-4 bg-white/5 rounded-lg sm:rounded-xl hover:bg-white/10 transition-colors active:scale-95">
+                        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full christmas-red flex items-center justify-center mx-auto mb-1 sm:mb-2">
+                            <i class="fas fa-heart text-white text-sm sm:text-base"></i>
+                        </div>
+                        <p class="text-white/90 italic responsive-text-xs sm:text-sm">Secret Santa hints</p>
+                    </div>
+                    <div class="text-center p-2 sm:p-3 md:p-4 bg-white/5 rounded-lg sm:rounded-xl hover:bg-white/10 transition-colors active:scale-95">
+                        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full christmas-green flex items-center justify-center mx-auto mb-1 sm:mb-2">
+                            <i class="fas fa-star text-white text-sm sm:text-base"></i>
+                        </div>
+                        <p class="text-white/90 italic responsive-text-xs sm:text-sm">Holiday compliments</p>
+                    </div>
+                    <div class="text-center p-2 sm:p-3 md:p-4 bg-white/5 rounded-lg sm:rounded-xl hover:bg-white/10 transition-colors active:scale-95">
+                        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full blinking-light flex items-center justify-center mx-auto mb-1 sm:mb-2">
+                            <i class="fas fa-tree text-white text-sm sm:text-base"></i>
+                        </div>
+                        <p class="text-white/90 italic responsive-text-xs sm:text-sm">Festive wishes</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Messages -->
+            <div id="recentMessages" class="frosted-glass rounded-lg sm:rounded-xl md:rounded-3xl p-3 sm:p-5 md:p-6 lg:p-8 hidden">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-3 sm:mb-4 md:mb-6 gap-2">
+                    <h3 class="fancy-font responsive-text-lg sm:text-xl md:text-2xl font-bold text-white flex items-center gap-2">
+                        <i class="fas fa-history text-amber-300"></i>
+                        Your Recent Messages
+                    </h3>
+                    <div class="text-white/50 responsive-text-xs sm:text-sm">
+                        <i class="fas fa-snowflake mr-1"></i>
+                        Local storage only
+                    </div>
+                </div>
+                <div id="messagesList" class="space-y-2 sm:space-y-3 md:space-y-4 max-h-60 sm:max-h-80 overflow-y-auto pr-1 sm:pr-2 scrollbar-thin">
+                    <!-- Messages will be loaded here -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-4 sm:mt-6 md:mt-8 pt-4 sm:pt-6 border-t border-white/10">
+            <div class="text-center">
+                <div class="flex justify-center items-center gap-2 sm:gap-3 mb-2 sm:mb-3">
+                    <i class="fas fa-candy-cane text-red-400 text-sm sm:text-base"></i>
+                    <i class="fas fa-gift text-green-400 text-sm sm:text-base"></i>
+                    <i class="fas fa-star text-amber-300 text-sm sm:text-base"></i>
+                    <i class="fas fa-snowflake text-blue-300 text-sm sm:text-base"></i>
+                </div>
+                <p class="script-font responsive-text-sm sm:text-base md:text-lg text-white mb-1 sm:mb-2">
+                    <i class="fas fa-holly-berry text-red-400 mr-1"></i>
+                    Spread Holiday Cheer Anonymously
+                    <i class="fas fa-holly-berry text-green-400 ml-1"></i>
+                </p>
+                <p class="text-white/70 responsive-text-xs sm:text-sm mb-1 sm:mb-2">
+                    Messages are end-to-end private • Perfect for Secret Santa • Respect privacy
+                </p>
+                <div class="mt-1 sm:mt-2 text-white/40 responsive-text-xs">
+                    <i class="fas fa-mitten"></i> Happy Holidays from Secret Snowdrop! <i class="fas fa-mitten"></i>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+    <!-- App Scripts -->
+    <script src="firebase-config.js"></script>
+    <script src="public.js"></script>
+
+    <script>
+        // Initialize Tailwind
+        tailwind.config = {
+            theme: {
+                extend: {
+                    animation: {
+                        'pulse-slow': 'pulse 3s infinite',
+                        'bounce-slow': 'bounce 2s infinite',
+                        'spin-slow': 'spin 3s linear infinite',
+                        'shake': 'shake 0.5s ease-in-out',
+                    },
+                    keyframes: {
+                        shake: {
+                            '0%, 100%': { transform: 'translateX(0)' },
+                            '25%': { transform: 'translateX(-2px)' },
+                            '75%': { transform: 'translateX(2px)' },
+                        }
+                    }
+                }
+            }
+        }
+
+        // Create snowflakes (fewer on mobile)
+        function createSnowflakes() {
+            const snowflakesContainer = document.getElementById('snowflakes');
+            const isMobile = window.innerWidth < 640;
+            const snowflakeCount = isMobile ? 12 : 25;
+            
+            for (let i = 0; i < snowflakeCount; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                snowflake.innerHTML = '❄️';
+                snowflake.style.left = Math.random() * 100 + 'vw';
+                snowflake.style.animationDuration = Math.random() * 5 + 5 + 's';
+                snowflake.style.animationDelay = Math.random() * 5 + 's';
+                snowflake.style.opacity = Math.random() * 0.5 + 0.3;
+                snowflake.style.fontSize = (Math.random() * 0.5 + 0.8) + 'rem';
+                snowflakesContainer.appendChild(snowflake);
+            }
+        }
+
+        // Responsive adjustments
+        function setupResponsiveDesign() {
+            const isVerySmall = window.innerWidth <= 330;
+            const isSmall = window.innerWidth <= 640;
+            
+            // Adjust font sizes
+            document.documentElement.style.fontSize = isVerySmall ? '14px' : '16px';
+            
+            // Adjust textarea rows for mobile
+            const textarea = document.getElementById('messageText');
+            if (textarea) {
+                textarea.rows = isVerySmall ? 5 : isSmall ? 6 : 8;
+            }
+        }
+
+        // Improved placeholder animation for mobile
+        function animatePlaceholder() {
+            const textarea = document.getElementById('messageText');
+            const isMobile = window.innerWidth < 640;
+            
+            const mobilePlaceholders = [
+                "🎄 Type your message here...\n\n❄️ Your identity is safe...\n\n🎁 Spread holiday cheer!",
+                "🎅 Share holiday wishes...\n\n🌟 Make someone's day!\n\n⭐ Anonymous kindness",
+                "❄️ Write festive thoughts...\n\n🔥 Warm someone's heart\n\n🎄 Spread joy!"
+            ];
+            
+            const desktopPlaceholders = [
+                "🎄 Type your festive message here...\n\n❄️ Your identity will remain completely anonymous...\n\n🎁 Spread holiday cheer, share compliments, or send Secret Santa hints...\n\n⭐ Remember: Kindness makes the best gift!",
+                "🎅 Share your holiday wishes anonymously...\n\n🌟 What makes this season special to you?\n\n🦌 Send a compliment to brighten someone's day!\n\n🎁 Your secret is safe with us!",
+                "❄️ Write something that spreads joy...\n\n🔥 Warm someone's heart this winter\n\n🎄 Share a festive memory or tradition\n\n⭐ Anonymous kindness is the best gift!"
+            ];
+            
+            const placeholders = isMobile ? mobilePlaceholders : desktopPlaceholders;
+            let currentIndex = 0;
+            
+            setInterval(() => {
+                textarea.placeholder = placeholders[currentIndex];
+                currentIndex = (currentIndex + 1) % placeholders.length;
+            }, 6000);
+        }
+
+        // Setup character counter
+        function setupFestiveCounter() {
+            const textarea = document.getElementById('messageText');
+            const charCount = document.getElementById('charCount');
+            
+            if (!textarea || !charCount) return;
+            
+            const updateCounter = () => {
+                const count = textarea.value.length;
+                const countSpan = charCount.querySelector('span') || document.createElement('span');
+                
+                if (!charCount.querySelector('span')) {
+                    charCount.innerHTML = `<span class="text-amber-300">${count}</span>/1000`;
+                } else {
+                    countSpan.textContent = count;
+                }
+                
+                // Color changes based on count
+                if (count > 900) {
+                    countSpan.className = 'text-red-400';
+                    charCount.classList.add('bg-gradient-to-r', 'from-red-700/20', 'to-red-800/20');
+                } else if (count > 700) {
+                    countSpan.className = 'text-amber-400';
+                    charCount.classList.add('bg-gradient-to-r', 'from-amber-500/20', 'to-amber-600/20');
+                } else {
+                    countSpan.className = 'text-amber-300';
+                    charCount.className = 'text-white/90 responsive-text-xs sm:text-sm fancy-font px-2 sm:px-3 py-1 rounded-full bg-white/10';
+                }
+            };
+            
+            textarea.addEventListener('input', updateCounter);
+            updateCounter(); // Initialize
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            createSnowflakes();
+            setupResponsiveDesign();
+            animatePlaceholder();
+            setupFestiveCounter();
+            
+            // Responsive adjustments on resize
+            window.addEventListener('resize', () => {
+                setupResponsiveDesign();
+            });
+            
+            // Touch feedback for all interactive elements
+            document.querySelectorAll('button, a').forEach(el => {
+                el.addEventListener('touchstart', function() {
+                    this.style.transform = 'scale(0.95)';
+                });
+                el.addEventListener('touchend', function() {
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                });
+            });
+            
+            // Better textarea focus for mobile
+            const textarea = document.getElementById('messageText');
+            if (textarea) {
+                textarea.addEventListener('focus', function() {
+                    this.classList.add('ring-2', 'ring-green-400/50');
+                    if (window.innerWidth < 640) {
+                        // Scroll textarea into view on mobile
+                        setTimeout(() => {
+                            this.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }, 300);
+                    }
+                });
+                textarea.addEventListener('blur', function() {
+                    this.classList.remove('ring-2', 'ring-green-400/50');
+                });
+            }
+            
+            // Load recent messages from localStorage
+            setTimeout(() => {
+                const recentMessages = JSON.parse(localStorage.getItem('recentMessages') || '[]');
+                if (recentMessages.length > 0) {
+                    loadRecentMessages();
+                }
+            }, 1000);
+        });
+
+        // Add CSS for animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeInRight {
+                from {
+                    opacity: 0;
+                    transform: translateX(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+            }
+            @keyframes fadeOutRight {
+                from {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+                to {
+                    opacity: 0;
+                    transform: translateX(30px);
+                }
+            }
+            .animate__fadeInRight {
+                animation: fadeInRight 0.5s ease-out;
+            }
+            .animate__fadeOutRight {
+                animation: fadeOutRight 0.5s ease-out;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
