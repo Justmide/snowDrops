@@ -367,6 +367,25 @@
         }
         @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 
+    
+        /* Compact one-screen Snowdrop landing */
+        .compact-hero{min-height:calc(100vh - 110px);padding:55px 0 65px!important;display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,75px);align-items:center;margin:0!important}
+        .compact-hero .hero-copy{max-width:490px}
+        .compact-hero h1{font-size:clamp(3.5rem,7vw,6rem);line-height:.98;margin:18px 0}
+        .compact-hero .hero-copy>p{font-size:1.03rem;max-width:390px}
+        .compact-hero .hero-trust{gap:17px;margin-top:30px}
+        .compact-hero .create-panel{width:100%;max-width:560px;justify-self:end;padding:clamp(24px,3.5vw,36px)}
+        .compact-hero .panel-heading{margin-bottom:24px}
+        .compact-hero #resultSection{max-height:46vh}
+        .new-main{display:none!important}
+        @media(max-width:760px){
+            .compact-hero{min-height:unset;grid-template-columns:1fr;gap:28px;padding:48px 0 45px!important}
+            .compact-hero h1{font-size:clamp(3.25rem,14vw,4.6rem)}
+            .compact-hero .hero-copy>p{font-size:.95rem}
+            .compact-hero .create-panel{max-width:none;padding:23px 19px}
+            .compact-hero #resultSection{max-height:none}
+        }
+
     </style>
 </head>
 <body class="gradient-bg min-h-screen text-white relative overflow-x-hidden">
@@ -386,45 +405,18 @@
             <div class="nav-links" id="siteNav">
                 <a href="#home" onclick="document.getElementById('siteNav').classList.remove('is-open')">Home</a>
                 <a href="#create" onclick="document.getElementById('siteNav').classList.remove('is-open')">Create a link</a>
-                <a href="#how-it-works" onclick="document.getElementById('siteNav').classList.remove('is-open')">How it works</a>
                 <a href="#savedLinksSection" onclick="document.getElementById('siteNav').classList.remove('is-open')">Saved links</a>
                 <a class="nav-cta" href="#create" onclick="document.getElementById('siteNav').classList.remove('is-open')">Get started <i class="fas fa-arrow-right"></i></a>
             </div>
         </nav>
-        <header id="home" class="hero-section">
+        <header id="home" class="hero-section compact-hero">
             <div class="hero-copy">
-                <div class="eyebrow"><span></span> A little mystery. A lot of cheer.</div>
-                <h1>Good words.<br><em>Secretly delivered.</em></h1>
-                <p>Make your own anonymous message link and let friends send you kind words, holiday wishes and surprises. No signup needed.</p>
-                <div class="hero-actions">
-                    <a class="hero-primary" href="#create">Create your free link <i class="fas fa-arrow-right"></i></a>
-                    <a class="hero-secondary" href="#how-it-works">See how it works</a>
-                </div>
-                <div class="hero-trust"><span><i class="fas fa-user-secret"></i> Anonymous messages</span><span><i class="fas fa-lock"></i> Private dashboard</span><span><i class="fas fa-bolt"></i> No signup</span></div>
+                <div class="eyebrow"><span></span> YOUR WORDS. THEIR SECRET.</div>
+                <h1>Say it<br><em>anonymously.</em></h1>
+                <p>One link. Anonymous messages. Little surprises from the people around you.</p>
+                <div class="hero-trust"><span><i class="fas fa-user-secret"></i> No names</span><span><i class="fas fa-lock"></i> Private inbox</span><span><i class="fas fa-bolt"></i> No signup</span></div>
             </div>
-            <div class="hero-art" aria-hidden="true">
-                <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
-                <div class="message-card card-back"><i class="fas fa-snowflake"></i><span>A little note for you</span><b>✦</b></div>
-                <div class="message-card card-front"><div class="card-top"><span>ANONYMOUS NOTE</span><i class="fas fa-ellipsis"></i></div><div class="card-heart"><i class="fas fa-heart"></i></div><strong>You make the world<br>a little brighter.</strong><small>— someone thinking of you</small></div>
-                <div class="art-spark spark-one">✦</div><div class="art-spark spark-two">✧</div><div class="art-spark spark-three">✦</div>
-            </div>
-        </header>
-
-        <!-- Main Content -->
-        <main class="new-main">
-            <section class="feature-strip" aria-label="Snowdrop features">
-                <div><span class="feature-icon"><i class="fas fa-user-secret"></i></span><span><b>Stay anonymous</b><small>No account required</small></span></div>
-                <div><span class="feature-icon"><i class="fas fa-link"></i></span><span><b>Your own link</b><small>Easy to share anywhere</small></span></div>
-                <div><span class="feature-icon"><i class="fas fa-shield-alt"></i></span><span><b>Private inbox</b><small>Only you hold the key</small></span></div>
-            </section>
-            <section id="create" class="create-layout">
-                <div class="section-intro">
-                    <div class="eyebrow"><span></span> START SOMETHING NICE</div>
-                    <h2>Your inbox<br><em>is waiting.</em></h2>
-                    <p>Choose a username. We’ll create two links for you: one to receive messages and one to manage your private inbox.</p>
-                    <div class="mini-note"><i class="fas fa-sparkles"></i><span><b>Make it yours</b><small>Your username becomes part of your public link.</small></span></div>
-                </div>
-                <div class="create-panel">
+            <div id="create" class="create-panel">
                     <div class="panel-heading"><div><span class="panel-kicker">YOUR SNOWDROP SPACE</span><h3>Create your link</h3></div><span class="panel-step">01 <i class="fas fa-arrow-right"></i></span></div>
                     <label for="username">Choose your username</label>
                     <div class="username-field"><span><i class="fas fa-at"></i></span><input type="text" id="username" placeholder="e.g. FestiveFriend" autocomplete="username" /></div>
@@ -527,17 +519,10 @@
                         </div>
                     </div>
                 </div>
-            </section>
-            <section id="how-it-works" class="steps-section">
-                <div class="section-heading"><div class="eyebrow"><span></span> THREE SIMPLE STEPS</div><h2>From link to <em>little surprises.</em></h2></div>
-                <div class="steps-grid">
-                    <article class="step-card"><span class="step-number">01</span><div class="step-icon"><i class="fas fa-link"></i></div><h3>Create your link</h3><p>Pick a username and get your own personal message link.</p></article>
-                    <article class="step-card"><span class="step-number">02</span><div class="step-icon"><i class="fas fa-paper-plane"></i></div><h3>Share it around</h3><p>Post it on your socials or send it directly to your friends.</p></article>
-                    <article class="step-card"><span class="step-number">03</span><div class="step-icon"><i class="fas fa-envelope-open-text"></i></div><h3>Read your notes</h3><p>Open your private dashboard and discover what people sent.</p></article>
-                </div>
-            </section>
-            <section class="closing-banner"><div><span class="eyebrow">A NOTE CAN CHANGE A DAY</span><h2>Make someone’s day.<br><em>Or let them make yours.</em></h2></div><a href="#create">Create your link <i class="fas fa-arrow-up"></i></a></section>
-        </main>
+        </header>
+
+        <!-- Main Content -->
+        <main class="new-main"></main>
             <!-- Saved Links Section -->
             <div id="savedLinksSection" class="mt-6 sm:mt-8 md:mt-12 frosted-glass rounded-xl sm:rounded-2xl md:rounded-3xl p-4 sm:p-6 md:p-8 hidden text-red-500">
                 <div class="flex items-center justify-between mb-4 sm:mb-6">
