@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-    <title>Send an Anonymous Message | Snowdrop</title>
+    <title>Send a Message | Snowdrop</title>
     <meta name="description" content="Send a thoughtful anonymous message with Snowdrop. No account, no names, just your words.">
     <meta name="theme-color" content="#0b1715">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Leave a little kindness | Snowdrop">
-    <meta property="og:description" content="Send a thoughtful anonymous note. No account, no names, just your words.">
+    <meta property="og:description" content="Write what you want to say. Your message reaches them without your name.">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
@@ -298,7 +298,39 @@
         .nav-home:hover{background:rgba(228,198,141,.1);border-color:rgba(228,198,141,.35);transform:translateY(-2px)}
         @media(max-width:600px){.public-hero:after{right:3%;font-size:1.4rem}}
 
-    </style>
+    
+:root{--pbg:#0c1715;--psurface:#14251f;--pline:rgba(229,213,180,.16);--pcream:#fff9ed;--pmuted:#b3c0b5;--pgold:#e8cc96}
+body.gradient-bg{background:radial-gradient(ellipse at 18% 12%,rgba(189,89,100,.15),transparent 32%),radial-gradient(ellipse at 88% 72%,rgba(126,170,143,.13),transparent 34%),var(--pbg)!important;color:var(--pcream)!important}
+.container{max-width:850px!important;padding:0 clamp(14px,4vw,30px) 52px!important}
+.page-nav{height:74px;margin-bottom:clamp(35px,6vw,65px);border-color:var(--pline)!important}
+.page-brand{font-size:1.2rem!important}.brand-icon{border-radius:12px!important;background:linear-gradient(145deg,#f4dfb3,#d8b879)!important}
+.nav-home{border-radius:999px!important;background:rgba(255,255,255,.045);border-color:var(--pline)!important;padding:11px 17px!important}
+.public-hero{max-width:670px;margin:0 auto 30px!important;padding:0 0 18px!important;text-align:left!important}
+.public-kicker{justify-content:flex-start!important;letter-spacing:.14em!important;font-size:.68rem!important}
+.public-hero h1{font-size:clamp(2.8rem,7.3vw,5.4rem)!important;line-height:.99!important;letter-spacing:-.065em!important;margin:20px 0 15px!important}
+.public-hero h1 em{color:#e7c996!important;font-weight:500!important}
+.public-hero>p{margin:0!important;max-width:480px!important;color:var(--pmuted)!important;font-size:1rem!important;line-height:1.7!important}
+#userInfo{margin:22px 0 0!important;display:inline-flex!important;max-width:100%;font-size:.9rem!important}
+#userInfo .frosted-glass{border-radius:999px!important;padding:9px 15px!important;background:rgba(255,255,255,.055)!important;border-color:var(--pline)!important}
+main.max-w-3xl{max-width:670px!important;margin:0 auto!important}
+main.max-w-3xl>div:first-child{background:linear-gradient(145deg,rgba(27,48,40,.97),rgba(17,34,28,.98))!important;border:1px solid rgba(232,204,150,.2)!important;border-radius:25px!important;box-shadow:0 26px 90px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.06)!important;overflow:hidden!important}
+main.max-w-3xl>div:first-child>div{padding:clamp(20px,5vw,38px)!important}
+main.max-w-3xl>div:first-child .christmas-red{background:transparent!important;padding:0!important;margin:0 0 12px!important;border-radius:0!important}
+main.max-w-3xl h2{font:650 clamp(1.25rem,3vw,1.7rem)/1.2 Inter,system-ui,sans-serif!important;color:var(--pcream)!important;letter-spacing:-.04em}
+main.max-w-3xl p{color:var(--pmuted)!important;font:400 .88rem/1.6 Inter,system-ui,sans-serif!important}
+#messageForm label{color:var(--pcream)!important;font:650 .92rem Inter,system-ui,sans-serif!important}
+#messageText{background:rgba(7,19,15,.72)!important;border:1px solid rgba(232,204,150,.2)!important;border-radius:17px!important;min-height:210px!important;padding:19px!important;color:var(--pcream)!important;font:400 1rem/1.75 Inter,system-ui,sans-serif!important}
+#messageText::placeholder{color:#83968a!important}#messageText:focus{border-color:rgba(232,204,150,.72)!important;box-shadow:0 0 0 4px rgba(232,204,150,.1)!important}
+#charCount{background:rgba(255,255,255,.06)!important;border:1px solid var(--pline);border-radius:999px!important;padding:7px 12px!important;color:var(--pmuted)!important}
+#sendButton{min-height:55px!important;border-radius:999px!important;background:linear-gradient(110deg,#e7c994,#d8b477)!important;color:#1a2820!important;font:750 .95rem Inter,system-ui,sans-serif!important;box-shadow:0 12px 28px rgba(190,147,79,.16)!important}
+#sendButton i{color:#24382c!important}#messageForm button[onclick*="index.html"]{border-radius:999px!important;background:rgba(255,255,255,.055)!important;border:1px solid var(--pline)!important;color:var(--pcream)!important}
+#successMessage{border-radius:20px!important;background:rgba(78,132,94,.14)!important;border:1px solid rgba(166,211,174,.25)!important}
+#successMessage h3{color:#d3e9d4!important}#successMessage button{border-radius:999px!important}
+main.max-w-3xl>div:not(:first-child){display:none!important}
+@media(max-width:640px){.page-nav{height:66px;margin-bottom:36px!important}.public-hero{margin-bottom:21px!important}.public-hero h1{font-size:clamp(2.65rem,12vw,4rem)!important}.public-hero>p{font-size:.9rem!important}main.max-w-3xl>div:first-child{border-radius:20px!important}main.max-w-3xl>div:first-child>div{padding:21px!important}#messageText{min-height:175px!important}#sendButton{width:100%;font-size:.9rem!important}}
+@media(max-width:380px){.page-brand{font-size:1rem!important}.nav-home{font-size:.68rem!important;padding:9px 11px!important}main.max-w-3xl>div:first-child>div{padding:17px!important}}
+
+</style>
 </head>
 <body class="gradient-bg min-h-screen text-white relative overflow-x-hidden">
     <div id="snowflakes"></div>
@@ -311,11 +343,11 @@
     <div class="container mx-auto px-3 sm:px-4 py-4 sm:py-6 md:py-8 relative z-10">
         <nav class="page-nav">
             <a class="page-brand" href="index.html"><span class="brand-icon"><i class="fas fa-snowflake"></i></span> snowdrop<span>.</span></a>
-            <a class="nav-home" href="index.html"><i class="fas fa-plus"></i> Create your own</a>
+            <a class="nav-home" href="index.html"><i class="fas fa-arrow-left"></i> Make your own link</a>
         </nav>
         <header class="public-hero">
-            <div class="public-kicker"><span></span> A MESSAGE JUST FOR YOU</div>
-            <h1>Leave a little<br><em>kindness.</em></h1>
+            <div class="public-kicker"><span></span> A SMALL NOTE. A BIG FEELING.</div>
+            <h1>Someone left you a space<br><em>to say something.</em></h1>
             <p>Send a thoughtful anonymous note. No account, no names, just your words.</p>
             <div id="userInfo" class="public-user-info"><span class="loading-dot"></span> Loading recipient…</div>
         </header>
@@ -328,12 +360,12 @@
                     <div class="text-center mb-4 sm:mb-5 md:mb-6">
                         <div class="inline-flex items-center gap-2 christmas-red rounded-full px-3 sm:px-4 md:px-6 py-1.5 sm:py-2 mb-2 sm:mb-3 md:mb-4">
                             <i class="fas fa-pen-fancy text-white text-sm sm:text-base"></i>
-                            <h2 class="fancy-font responsive-text-lg sm:text-xl md:text-2xl font-bold text-white">Your Anonymous Holiday Message</h2>
+                            <h2 class="fancy-font responsive-text-lg sm:text-xl md:text-2xl font-bold text-white">Send an anonymous message</h2>
                             <i class="fas fa-candy-cane text-white text-sm sm:text-base"></i>
                         </div>
                         <p class="text-white/90 italic responsive-text-sm sm:text-base mb-2">
                             <i class="fas fa-star text-amber-300 mr-1 sm:mr-2"></i>
-                            Perfect for Secret Santa, holiday compliments, or festive wishes!
+                            A compliment, a confession, a thank-you — say it your way.
                         </p>
                     </div>
 
@@ -344,11 +376,11 @@
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-3 gap-2">
                                 <label class="fancy-font responsive-text-base sm:text-lg md:text-xl font-bold text-white flex items-center gap-1 sm:gap-2">
                                     <i class="fas fa-edit text-green-300 text-sm sm:text-base"></i>
-                                    <span>Compose Your Message</span>
+                                    <span>Your message</span>
                                 </label>
                                 <div class="flex items-center gap-2 responsive-text-xs sm:text-sm text-white/80">
                                     <i class="fas fa-snowflake text-blue-300"></i>
-                                    <span>100% Anonymous</span>
+                                    <span>Your identity stays private</span>
                                 </div>
                             </div>
                             
@@ -378,11 +410,11 @@
                                 <div class="flex flex-wrap gap-2">
                                     <div class="flex items-center gap-1 text-white/80 responsive-text-xs sm:text-sm">
                                         <i class="fas fa-clock text-amber-300"></i>
-                                        <span class="fancy-font">30s cooldown</span>
+                                        <span class="fancy-font">One message at a time</span>
                                     </div>
                                     <div class="flex items-center gap-1 text-white/80 responsive-text-xs sm:text-sm">
                                         <i class="fas fa-shield-alt text-green-300"></i>
-                                        <span class="fancy-font">Encrypted</span>
+                                        <span class="fancy-font">Private by design</span>
                                     </div>
                                 </div>
                                 <div class="flex items-center gap-2">
@@ -401,7 +433,7 @@
                                 class="touch-button flex-1 px-3 sm:px-4 md:px-6 lg:px-8 py-2.5 sm:py-3 md:py-4 christmas-red text-white font-bold rounded-lg sm:rounded-xl md:rounded-2xl hover:opacity-90 active:scale-95 transition-all duration-300 flex items-center justify-center gap-2 fancy-font responsive-text-sm sm:text-base md:text-lg shadow-lg active:shadow-md"
                             >
                                 <i class="fas fa-paper-plane"></i>
-                                <span class="whitespace-nowrap">Send Anonymous Message</span>
+                                <span class="whitespace-nowrap">Send message</span>
                                 <i class="fas fa-gift"></i>
                             </button>
                             <button
@@ -422,11 +454,11 @@
                                 <i class="fas fa-check-circle text-green-400 text-2xl sm:text-3xl md:text-4xl"></i>
                             </div>
                             <h3 class="fancy-font responsive-text-xl sm:text-2xl md:text-3xl font-bold text-white mb-3 sm:mb-4 md:mb-6">
-                                <span class="text-green-300">Message Delivered!</span>
+                                <span class="text-green-300">Message sent!</span>
                                 <i class="fas fa-gift ml-2 text-red-400"></i>
                             </h3>
                             <p class="text-white/90 italic responsive-text-sm sm:text-base md:text-lg mb-4 sm:mb-5 md:mb-6 px-2">
-                                Your festive message has been delivered anonymously!
+                                Your note has been delivered anonymously.
                             </p>
                             <div class="flex flex-col sm:flex-row gap-2 sm:gap-3 md:gap-4 justify-center">
                                 <button
