@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-    <title>Anonymous Mail Bag - Your Secret Messages</title>
+    <title>Snowdrop Dashboard | Your Inbox</title>
+    <meta name="description" content="Manage your Snowdrop anonymous message inbox.">
+    <meta name="theme-color" content="#0b1715">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
@@ -125,6 +127,44 @@
                 display: none;
             }
         }
+    
+        /* Snowdrop private dashboard design system */
+        :root{--sd-bg:#0b1715;--sd-panel:#142720;--sd-panel2:#182f28;--sd-line:rgba(224,235,222,.12);--sd-cream:#f4f1e8;--sd-muted:#9eafa3;--sd-gold:#d9bd82;--sd-green:#b8d1bd}
+        html{background:var(--sd-bg)}
+        body.dashboard-bg{min-height:100vh;background:radial-gradient(ellipse at 70% 0%,rgba(76,124,92,.15),transparent 38%),var(--sd-bg)!important;color:var(--sd-cream);font-family:Inter,system-ui,sans-serif}
+        body *{font-family:Inter,system-ui,sans-serif}
+        #snowflakes{display:none!important}
+        .container{max-width:1120px!important;padding:0 24px 50px!important}
+        .dashboard-nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--sd-line);margin-bottom:34px}
+        .page-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--sd-cream);font-size:1.15rem;font-weight:800;letter-spacing:-.05em}
+        .page-brand>span:last-child{color:var(--sd-gold)}
+        .brand-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:var(--sd-gold);color:#15251d}
+        .dashboard-nav-actions{display:flex;align-items:center;gap:18px}
+        .private-label{color:#a9b9ad;font-size:.76rem;display:flex;align-items:center;gap:8px}
+        .private-label i{color:var(--sd-green)}
+        .new-link-action{color:#17251e;background:var(--sd-gold);text-decoration:none;border-radius:9px;padding:10px 14px;font-size:.78rem;font-weight:800}
+        .dashboard-intro{background:linear-gradient(110deg,#172c24,#12231e)!important;border:1px solid var(--sd-line);border-radius:18px;padding:27px!important;margin-bottom:27px}
+        .dashboard-intro h1{font-size:clamp(1.5rem,3.5vw,2.3rem)!important;letter-spacing:-.045em;color:var(--sd-cream)!important}
+        .dashboard-intro .frosted-glass{background:rgba(255,255,255,.04)!important;border:1px solid var(--sd-line)!important}
+        .dashboard-intro span,.dashboard-intro div{color:#d7e2d8}
+        #statsCards{gap:14px!important;margin-bottom:22px!important}
+        .stats-card{background:linear-gradient(145deg,#192e27,#12231e)!important;border:1px solid var(--sd-line)!important;border-radius:15px!important;box-shadow:none!important}
+        .stats-card h3{color:var(--sd-cream)!important}
+        .snowdrop-bg{background:#13251f!important;border:1px solid var(--sd-line)!important;border-radius:17px!important;box-shadow:none!important}
+        .snowdrop-bg h2,.snowdrop-bg h3,.snowdrop-bg h4{color:var(--sd-cream)!important}
+        .snowdrop-bg p,.snowdrop-bg span{line-height:1.6}
+        #messagesContainer{max-height:680px!important}
+        #messagesContainer>div{border-color:var(--sd-line)!important}
+        .message-card{background:#192e27!important;border:1px solid var(--sd-line)!important;box-shadow:none!important}
+        input{background:#0b1b15!important;border:1px solid var(--sd-line)!important;color:#f5f2e9!important;border-radius:10px!important}
+        button{border-radius:10px!important;font-weight:700!important}
+        .santa-green,.north-pole-blue{background:#d9bd82!important;color:#17251e!important}
+        .santa-red{background:#7f4945!important;color:#fff!important}
+        #refreshButton,#pagination button{border:1px solid var(--sd-line)!important}
+        #shareLink{min-height:48px}
+        .dashboard-bg footer{border-color:var(--sd-line)!important}
+        @media(max-width:640px){.container{padding:0 15px 35px!important}.dashboard-nav{height:66px;margin-bottom:22px}.dashboard-nav-actions{gap:9px}.private-label{font-size:0;gap:0}.private-label i{font-size:1rem}.new-link-action{padding:9px 10px;font-size:.72rem}.dashboard-intro{padding:20px!important}.dashboard-intro h1{font-size:1.5rem!important}#statsCards{grid-template-columns:repeat(2,minmax(0,1fr))!important}.snowdrop-bg{padding:16px!important}}
+
     </style>
 </head>
 <body class="dashboard-bg text-gray-100 relative overflow-x-hidden">
@@ -133,24 +173,16 @@
     
     <div class="container mx-auto px-3 sm:px-4 py-4 sm:py-6 md:py-8 relative z-20">
         <!-- Header -->
-        <header class="mb-6 sm:mb-8 md:mb-10">
-            <!-- Navigation Bar -->
-            <div class="flex flex-col sm:flex-row justify-between items-center gap-3 mb-4 sm:mb-6">
-                <a href="index.html" class="group flex items-center gap-2 message-card px-3 sm:px-4 py-2 sm:py-3 rounded-lg sm:rounded-xl w-full sm:w-auto justify-center sm:justify-start">
-                    <i class="fas fa-arrow-left text-red-400 group-hover:text-red-300 transition-colors text-sm sm:text-base"></i>
-                    <span class="fancy-font text-gray-300 group-hover:text-white transition-colors responsive-text-sm sm:text-base">Back to Workshop</span>
-                    <i class="fas fa-wrench text-green-400 ml-2 text-sm sm:text-base"></i>
-                </a>
-                <div class="flex items-center gap-2 message-card px-3 sm:px-4 py-1.5 sm:py-2 rounded-full mt-2 sm:mt-0">
-                    <i class="fas fa-lock text-green-400 text-sm sm:text-base"></i>
-                    <span class="fancy-font text-gray-300 responsive-text-xs sm:text-sm">Santa's Secret Workshop</span>
-                    <i class="fas fa-snowflake text-blue-400 text-sm sm:text-base"></i>
+        <header class="dashboard-top">
+            <nav class="dashboard-nav">
+                <a class="page-brand" href="index.html"><span class="brand-icon"><i class="fas fa-snowflake"></i></span> snowdrop<span>.</span></a>
+                <div class="dashboard-nav-actions">
+                    <span class="private-label"><i class="fas fa-lock"></i> Private dashboard</span>
+                    <a href="index.html" class="new-link-action"><i class="fas fa-plus"></i> New link</a>
                 </div>
-            </div>
-            
-            <!-- Main Header -->
-            <div id="dashboardHeader" class="text-center bg-red-100 rounded-2xl px-2 py-4">
-                <!-- Will be populated by JavaScript -->
+            </nav>
+            <div id="dashboardHeader" class="dashboard-intro">
+                <span class="dashboard-loading"><i class="fas fa-circle-notch fa-spin"></i> Opening your inbox…</span>
             </div>
         </header>
 
