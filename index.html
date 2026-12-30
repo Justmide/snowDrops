@@ -273,6 +273,100 @@
             .generate-bg { border-radius:20px!important; }
         }
 
+    
+        /* Snowdrop 2.0 — new editorial layout */
+        :root{--bg:#0b1715;--panel:#132622;--panel2:#182f29;--mint:#b6d2c0;--cream:#f4f0e6;--gold:#d9bd82;--muted:#a8b8ae;--line:rgba(222,231,218,.12)}
+        html{scroll-behavior:smooth;scroll-padding-top:90px}
+        body.gradient-bg{margin:0;color:var(--cream);background:radial-gradient(ellipse at 78% 8%,rgba(66,119,91,.18),transparent 34%),radial-gradient(ellipse at 10% 40%,rgba(191,158,99,.08),transparent 30%),var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;letter-spacing:0}
+        body *{font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif}
+        .container{max-width:1200px;padding-left:28px!important;padding-right:28px!important;padding-top:0!important}
+        #snowflakes,.fixed-ornaments{display:none!important}
+        .snow-nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:30}
+        .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--cream);font-size:1.3rem;font-weight:750;letter-spacing:-.06em}
+        .brand-mark{width:35px;height:35px;display:grid;place-items:center;background:#d9bd82;color:#14251e;border-radius:12px;font-size:1rem}
+        .brand-dot{color:var(--gold)}
+        .nav-links{display:flex;align-items:center;gap:30px}
+        .nav-links a{color:#b9c7bd;text-decoration:none;font-size:.88rem;font-weight:550;transition:color .2s}
+        .nav-links a:hover{color:#fff}
+        .nav-links .nav-cta{background:#d9bd82;color:#14231d;padding:12px 17px;border-radius:10px;font-weight:750}
+        .nav-toggle{display:none;background:transparent;border:1px solid var(--line);color:var(--cream);padding:9px 12px}
+        .hero-section{min-height:520px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:35px;padding:75px 3px 85px!important;margin:0!important;text-align:left}
+        .hero-copy{max-width:650px}
+        .eyebrow{display:flex;align-items:center;gap:9px;color:var(--gold);font-size:.7rem;font-weight:800;letter-spacing:.16em}
+        .eyebrow>span{width:7px;height:7px;border-radius:50%;background:#a9c8ae;box-shadow:0 0 14px #a9c8ae}
+        .hero-section h1,.section-intro h2,.section-heading h2,.closing-banner h2{font-size:clamp(2.8rem,6vw,5.25rem);line-height:1.02;letter-spacing:-.065em;font-weight:760;margin:24px 0 20px;color:var(--cream)}
+        .hero-section h1 em,.section-intro h2 em,.section-heading h2 em,.closing-banner h2 em{font-style:normal;color:#b7d0bc}
+        .hero-copy>p,.section-intro>p{max-width:540px;color:#aebdb3;line-height:1.8;font-size:1.05rem}
+        .hero-actions{display:flex;align-items:center;gap:22px;margin-top:30px;flex-wrap:wrap}
+        .hero-primary,.hero-secondary{text-decoration:none;font-size:.9rem;font-weight:750}
+        .hero-primary{background:var(--gold);color:#17251f;padding:15px 20px;border-radius:11px;display:inline-flex;gap:14px;align-items:center}
+        .hero-secondary{color:#d8e2d9}
+        .hero-trust{display:flex;gap:20px;flex-wrap:wrap;margin-top:35px;color:#9aada1;font-size:.75rem}
+        .hero-trust span{display:flex;gap:7px;align-items:center}.hero-trust i{color:var(--gold)}
+        .hero-art{min-height:340px;position:relative;display:grid;place-items:center}
+        .art-orbit{position:absolute;border:1px solid rgba(190,211,191,.14);border-radius:50%;transform:rotate(-24deg)}
+        .orbit-one{width:390px;height:260px}.orbit-two{width:320px;height:390px;transform:rotate(35deg)}
+        .message-card{position:absolute;border:1px solid rgba(255,255,255,.13);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.28)}
+        .card-back{width:230px;height:150px;background:#29473a;transform:rotate(10deg) translate(35px,-22px);padding:22px;color:#d9e7d9;display:flex;flex-direction:column;justify-content:space-between}
+        .card-back i{font-size:1.5rem;color:var(--gold)}.card-back b{align-self:flex-end;color:var(--gold)}
+        .card-front{width:275px;min-height:220px;background:linear-gradient(145deg,#f3eee1,#d8dfd1);color:#20332a;padding:20px 22px;transform:rotate(-7deg);z-index:2}
+        .card-top{display:flex;justify-content:space-between;font-size:.57rem;letter-spacing:.14em;color:#63776a;font-weight:800}
+        .card-heart{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:#dce7d9;color:#9a6259;margin:18px 0 13px}
+        .card-front strong{font-family:Georgia,serif;font-size:1.28rem;line-height:1.25;display:block}
+        .card-front small{display:block;margin-top:14px;color:#728277}
+        .art-spark{position:absolute;color:var(--gold);font-size:1.6rem}.spark-one{top:24px;right:18%}.spark-two{bottom:35px;left:14%;font-size:2rem}.spark-three{top:65%;right:9%}
+        .new-main{max-width:1100px;margin:0 auto}
+        .feature-strip{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:16px;padding:23px 28px;margin:0 0 120px;gap:20px}
+        .feature-strip>div{display:flex;align-items:center;gap:14px}.feature-icon{width:42px;height:42px;display:grid;place-items:center;background:rgba(217,189,130,.12);color:var(--gold);border-radius:13px}
+        .feature-strip b,.feature-strip small{display:block}.feature-strip b{font-size:.9rem}.feature-strip small{font-size:.75rem;color:#91a59a;margin-top:4px}
+        .create-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;align-items:start;margin-bottom:125px;scroll-margin-top:100px}
+        .section-intro{padding-top:28px}.section-intro h2{font-size:clamp(2.6rem,5vw,4.4rem);margin:20px 0}.section-intro>p{font-size:.98rem}
+        .mini-note{display:flex;align-items:center;gap:13px;margin-top:36px;padding-top:23px;border-top:1px solid var(--line);color:var(--gold)}
+        .mini-note b,.mini-note small{display:block}.mini-note b{color:#e5e8dc;font-size:.85rem}.mini-note small{color:#93a69a;font-size:.76rem;margin-top:4px}
+        .create-panel{background:linear-gradient(145deg,#182e27,#11221e);border:1px solid rgba(202,218,197,.14);border-radius:22px;padding:32px;box-shadow:0 25px 75px rgba(0,0,0,.22)}
+        .panel-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}.panel-kicker{font-size:.63rem;color:var(--gold);letter-spacing:.15em;font-weight:800}
+        .panel-heading h3{font-size:1.7rem;margin:7px 0 0;color:var(--cream);letter-spacing:-.04em}.panel-step{color:#8ca397;font-size:.8rem}.panel-step i{margin-left:8px;color:var(--gold)}
+        .create-panel>label{display:block;color:#d9e2d8;font-size:.82rem;font-weight:700;margin-bottom:10px}
+        .username-field{display:flex;align-items:center;background:#0c1b17;border:1px solid rgba(204,220,201,.17);border-radius:12px;padding-left:15px;color:var(--gold)}
+        .username-field input{width:100%;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;border-radius:12px!important;color:#fff!important;padding:16px 14px!important;min-height:54px;font-size:.95rem}
+        .username-field input::placeholder{color:#71857a!important}
+        .field-hint{font-size:.73rem;color:#8ea196;margin:9px 0 22px}.field-hint i{color:var(--gold);margin-right:5px}
+        .create-submit{width:100%;min-height:56px;border:0;background:var(--gold);color:#17251f;display:flex;align-items:center;justify-content:center;gap:12px;font-size:.9rem;font-weight:800;border-radius:12px!important;box-shadow:0 10px 25px rgba(0,0,0,.18)}
+        .submit-icon{display:grid;place-items:center}.submit-arrow{margin-left:auto;margin-right:10px}
+        .panel-foot{display:flex;align-items:center;justify-content:center;gap:8px;color:#8da297;font-size:.7rem;margin-top:18px}.panel-foot i{color:var(--gold)}
+        #resultSection{margin-top:25px!important;background:#0d1d18!important;border:1px solid var(--line)!important;border-radius:15px!important;padding:22px!important}
+        #resultSection h3{font-size:1.2rem!important}
+        #resultSection label{color:#c9d6cb!important}#resultSection p{color:#9bb0a0!important}
+        #resultSection input{background:#091510!important;border:1px solid var(--line)!important}
+        #resultSection button{border-radius:9px!important}
+        .steps-section{margin-bottom:110px;scroll-margin-top:100px}.section-heading{text-align:center;margin-bottom:38px}.section-heading h2{font-size:clamp(2.1rem,4vw,3.4rem);margin:16px 0}
+        .section-heading .eyebrow{justify-content:center}
+        .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+        .step-card{position:relative;background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:17px;padding:27px;min-height:205px}
+        .step-number{position:absolute;right:22px;top:22px;color:#6e8979;font-size:.72rem;font-weight:800;letter-spacing:.1em}
+        .step-icon{width:47px;height:47px;border-radius:14px;background:rgba(182,210,192,.1);color:#b7d0bc;display:grid;place-items:center;font-size:1.1rem;margin-bottom:25px}
+        .step-card h3{font-size:1rem;color:#f0f0e7;margin:0 0 9px}.step-card p{font-size:.82rem;color:#95a89c;line-height:1.7;margin:0}
+        .closing-banner{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:35px 38px;border:1px solid rgba(217,189,130,.2);border-radius:18px;background:linear-gradient(105deg,rgba(217,189,130,.10),rgba(182,210,192,.04));margin-bottom:75px}
+        .closing-banner h2{font-size:clamp(1.7rem,3.5vw,2.7rem);margin:13px 0 0}.closing-banner h2 em{color:var(--gold)}
+        .closing-banner>a{white-space:nowrap;text-decoration:none;background:#d9bd82;color:#17251f;padding:14px 18px;border-radius:10px;font-size:.83rem;font-weight:800}
+        #savedLinksSection{background:#13251f!important;border:1px solid var(--line)!important;border-radius:18px!important;padding:25px!important;margin:0 auto 60px!important;color:#e9eee6!important}
+        #savedLinksSection h3{color:#f4f0e6!important}#savedLinksSection p{color:#a4b5a8!important}#savedLinksList{background:transparent!important}
+        footer{border-top:1px solid var(--line);padding:28px 0 20px!important;color:#8fa297!important}footer p{color:#9fb1a4!important}footer .script-font{font-family:Georgia,serif!important}
+        .snow-nav a:focus-visible,.create-submit:focus-visible,.hero-primary:focus-visible{outline:3px solid #d9bd82;outline-offset:4px}
+        @media(max-width:760px){
+            .container{padding-left:20px!important;padding-right:20px!important}
+            .snow-nav{height:68px}.nav-toggle{display:block}.nav-links{display:none;position:absolute;top:67px;left:0;right:0;padding:18px;background:#12251f;border:1px solid var(--line);border-radius:0 0 15px 15px;flex-direction:column;align-items:stretch;gap:0;box-shadow:0 18px 35px rgba(0,0,0,.3)}
+            .nav-links.is-open{display:flex}.nav-links a{padding:13px 10px}.nav-links .nav-cta{text-align:center;margin-top:8px}
+            .hero-section{grid-template-columns:1fr;min-height:unset;padding:65px 0 70px!important;gap:25px}
+            .hero-section h1{font-size:clamp(2.9rem,12vw,4.4rem)}.hero-art{min-height:290px}.orbit-one{width:310px;height:210px}.orbit-two{width:260px;height:320px}
+            .feature-strip{margin-bottom:80px;padding:18px;grid-template-columns:1fr;gap:17px}
+            .create-layout{grid-template-columns:1fr;gap:25px;margin-bottom:85px}.section-intro{padding-top:0}.section-intro h2{font-size:3.2rem}
+            .create-panel{padding:23px 19px}.steps-section{margin-bottom:75px}.steps-grid{grid-template-columns:1fr}.step-card{min-height:unset}
+            .closing-banner{padding:25px;align-items:flex-start;flex-direction:column;margin-bottom:55px}
+            footer{margin-top:0!important}
+        }
+        @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
     </style>
 </head>
 <body class="gradient-bg min-h-screen text-white relative overflow-x-hidden">
@@ -286,101 +380,57 @@
     
     <div class="container mx-auto px-3 sm:px-4 py-6 sm:py-8 md:py-12 relative z-10">
         <!-- Header -->
-        <header class="text-center mb-6 sm:mb-8 md:mb-12">
-            <div class="flex justify-center items-center mb-2 sm:mb-3 md:mb-4 flex-wrap gap-2">
-                <div class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full christmas-red flex items-center justify-center mr-2 sm:mr-3 md:mr-4">
-                    <i class="fas fa-secret text-sm sm:text-lg md:text-xl"></i>
-                </div>
-                <h1 class="fancy-font text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-2 sm:mb-3 md:mb-4 tracking-tight sm:tracking-normal">
-                    <span class="text-red-300">Secret</span> <span class="text-green-300">Snowdrop</span>
-                </h1>
-                <div class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full christmas-green flex items-center justify-center ml-2 sm:ml-3 md:ml-4">
-                    <i class="fas fa-gift text-sm sm:text-lg md:text-xl"></i>
-                </div>
+        <nav class="snow-nav" aria-label="Main navigation">
+            <a class="brand" href="#home"><span class="brand-mark"><i class="fas fa-snowflake"></i></span><span>snowdrop<span class="brand-dot">.</span></span></a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" onclick="document.getElementById('siteNav').classList.toggle('is-open'); this.setAttribute('aria-expanded', this.getAttribute('aria-expanded') !== 'true')"><i class="fas fa-bars"></i></button>
+            <div class="nav-links" id="siteNav">
+                <a href="#home" onclick="document.getElementById('siteNav').classList.remove('is-open')">Home</a>
+                <a href="#create" onclick="document.getElementById('siteNav').classList.remove('is-open')">Create a link</a>
+                <a href="#how-it-works" onclick="document.getElementById('siteNav').classList.remove('is-open')">How it works</a>
+                <a href="#savedLinksSection" onclick="document.getElementById('siteNav').classList.remove('is-open')">Saved links</a>
+                <a class="nav-cta" href="#create" onclick="document.getElementById('siteNav').classList.remove('is-open')">Get started <i class="fas fa-arrow-right"></i></a>
             </div>
-            <p class="script-font responsive-text-sm sm:text-base md:text-lg lg:text-xl text-red-500 max-w-2xl mx-auto italic px-2">
-                <i class="fas fa-candy-cane text-red-400 mr-1 sm:mr-2"></i>
-                Receive anonymous holiday messages. No signup needed.
-                <i class="fas fa-candy-cane text-green-400 ml-1 sm:ml-2"></i>
-            </p>
-            <div class="mt-3 sm:mt-4 md:mt-6 inline-flex items-center gap-2 sm:gap-3 bg-white/10 rounded-full px-3 sm:px-4 md:px-6 py-1 sm:py-1.5 md:py-2 max-w-[95%] mx-auto">
-                <span class="text-amber-300"><i class="fas fa-star text-xs sm:text-sm text-red-500"></i></span>
-                <span class="responsive-text-xs sm:text-xs md:text-sm text-red-500 whitespace-nowrap overflow-hidden text-ellipsis">
-                    🎁 Perfect for Secret Santa 🎁
-                </span>
-                <span class="text-amber-300"><i class="fas fa-star text-xs sm:text-sm"></i></span>
+        </nav>
+        <header id="home" class="hero-section">
+            <div class="hero-copy">
+                <div class="eyebrow"><span></span> A little mystery. A lot of cheer.</div>
+                <h1>Good words.<br><em>Secretly delivered.</em></h1>
+                <p>Make your own anonymous message link and let friends send you kind words, holiday wishes and surprises. No signup needed.</p>
+                <div class="hero-actions">
+                    <a class="hero-primary" href="#create">Create your free link <i class="fas fa-arrow-right"></i></a>
+                    <a class="hero-secondary" href="#how-it-works">See how it works</a>
+                </div>
+                <div class="hero-trust"><span><i class="fas fa-user-secret"></i> Anonymous messages</span><span><i class="fas fa-lock"></i> Private dashboard</span><span><i class="fas fa-bolt"></i> No signup</span></div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+                <div class="message-card card-back"><i class="fas fa-snowflake"></i><span>A little note for you</span><b>✦</b></div>
+                <div class="message-card card-front"><div class="card-top"><span>ANONYMOUS NOTE</span><i class="fas fa-ellipsis"></i></div><div class="card-heart"><i class="fas fa-heart"></i></div><strong>You make the world<br>a little brighter.</strong><small>— someone thinking of you</small></div>
+                <div class="art-spark spark-one">✦</div><div class="art-spark spark-two">✧</div><div class="art-spark spark-three">✦</div>
             </div>
         </header>
 
         <!-- Main Content -->
-        <main class="max-w-4xl mx-auto">
-            <!-- Stats -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 md:gap-6 mb-6 sm:mb-8 md:mb-12">
-                <div class="frosted-glass rounded-xl sm:rounded-2xl p-3 sm:p-4 md:p-6 text-center transform hover:scale-105 transition-transform duration-300">
-                    <div class="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full christmas-red flex items-center justify-center mx-auto mb-2 sm:mb-3 md:mb-4">
-                        <i class="fas fa-user-secret text-lg sm:text-xl md:text-2xl text-white"></i>
-                    </div>
-                    <h3 class="fancy-font responsive-text-lg sm:text-xl md:text-2xl font-bold text-red-300 mb-1 sm:mb-2">100% Anonymous</h3>
-                    <p class="text-red-500 italic responsive-text-xs sm:text-sm">Senders remain anonymous</p>
+        <main class="new-main">
+            <section class="feature-strip" aria-label="Snowdrop features">
+                <div><span class="feature-icon"><i class="fas fa-user-secret"></i></span><span><b>Stay anonymous</b><small>No account required</small></span></div>
+                <div><span class="feature-icon"><i class="fas fa-link"></i></span><span><b>Your own link</b><small>Easy to share anywhere</small></span></div>
+                <div><span class="feature-icon"><i class="fas fa-shield-alt"></i></span><span><b>Private inbox</b><small>Only you hold the key</small></span></div>
+            </section>
+            <section id="create" class="create-layout">
+                <div class="section-intro">
+                    <div class="eyebrow"><span></span> START SOMETHING NICE</div>
+                    <h2>Your inbox<br><em>is waiting.</em></h2>
+                    <p>Choose a username. We’ll create two links for you: one to receive messages and one to manage your private inbox.</p>
+                    <div class="mini-note"><i class="fas fa-sparkles"></i><span><b>Make it yours</b><small>Your username becomes part of your public link.</small></span></div>
                 </div>
-                <div class="frosted-glass rounded-xl sm:rounded-2xl p-3 sm:p-4 md:p-6 text-center transform hover:scale-105 transition-transform duration-300">
-                    <div class="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full christmas-green flex items-center justify-center mx-auto mb-2 sm:mb-3 md:mb-4">
-                        <i class="fas fa-link text-lg sm:text-xl md:text-2xl text-white"></i>
-                    </div>
-                    <h3 class="fancy-font responsive-text-lg sm:text-xl md:text-2xl font-bold text-green-300 mb-1 sm:mb-2">Custom Links</h3>
-                    <p class="text-red-500 italic responsive-text-xs sm:text-sm">Create festive link</p>
-                </div>
-                <div class="frosted-glass rounded-xl sm:rounded-2xl p-3 sm:p-4 md:p-6 text-center transform hover:scale-105 transition-transform duration-300">
-                    <div class="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full bg-gradient-to-br from-amber-600 to-amber-800 flex items-center justify-center mx-auto mb-2 sm:mb-3 md:mb-4">
-                        <i class="fas fa-shield-alt text-lg sm:text-xl md:text-2xl text-white"></i>
-                    </div>
-                    <h3 class="fancy-font responsive-text-lg sm:text-xl md:text-2xl font-bold text-amber-300 mb-1 sm:mb-2">Secure</h3>
-                    <p class="text-red-500 italic responsive-text-xs sm:text-sm">Private key protected</p>
-                </div>
-            </div>
-
-            <!-- Generate Link Card -->
-            <div class="generate-bg rounded-xl sm:rounded-2xl md:rounded-3xl shadow-lg sm:shadow-xl md:shadow-2xl overflow-hidden relative">
-                <!-- Decorative elements (hidden on small screens) -->
-                <div class="hidden sm:block absolute -top-2 -left-2 w-6 h-6 md:w-8 md:h-8 rounded-full christmas-red"></div>
-                <div class="hidden sm:block absolute -top-2 -right-2 w-6 h-6 md:w-8 md:h-8 rounded-full christmas-green"></div>
-                <div class="hidden sm:block absolute -bottom-2 -left-2 w-6 h-6 md:w-8 md:h-8 rounded-full bg-gradient-to-br from-amber-600 to-amber-800"></div>
-                <div class="hidden sm:block absolute -bottom-2 -right-2 w-6 h-6 md:w-8 md:h-8 rounded-full christmas-red"></div>
-                
-                <div class="p-4 sm:p-6 md:p-8 relative z-10">
-                    <h2 class="fancy-font responsive-text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl font-bold text-white mb-4 sm:mb-5 md:mb-6 text-center holly-effect">
-                        <i class="fas fa-plus-circle mr-2 text-green-300"></i>Create Your Link
-                    </h2>
-                    
-                    <div class="frosted-glass rounded-xl sm:rounded-2xl p-3 sm:p-4 md:p-6 mb-4 sm:mb-5 md:mb-6 candy-stripe">
-                        <div class="mb-4 sm:mb-5 md:mb-6 flex justify-center items-center flex-col gap-3">
-                            <label class=" block text-white font-semibold mb-2 fancy-font responsive-text-base sm:text-lg">
-                                <i class="fas fa-user mr-1 sm:mr-2 text-green-300 "></i>Choose Santa Username
-                            </label>
-                            <input 
-                                type="text" 
-                                id="username" 
-                                placeholder="e.g., SecretSanta2023"
-                                class="w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg sm:rounded-xl bg-white/20 backdrop-blur-lg text-white placeholder-white/50 border border-green-500/30 focus:outline-none focus:ring-2 focus:ring-green-400 focus:border-transparent italic responsive-text-sm sm:text-base"
-                            >
-                            <p class="text-white/70 responsive-text-xs sm:text-sm mt-1 sm:mt-2 italic">
-                                <i class="fas fa-candy-cane text-red-400 mr-1"></i>
-                                Visible in your public link
-                            </p>
-                        </div>
-
-                        <div class="text-center flex justify-center items-center">
-                            <button 
-                                onclick="generateLink()"
-                                class="touch-button christmas-red text-white font-bold rounded-lg sm:rounded-xl hover:opacity-90 active:scale-95 transition-all duration-200 shadow-lg active:shadow-md fancy-font responsive-text-sm sm:text-base md:text-lg px-4 sm:px-6 md:px-8 py-2 sm:py-3 md:py-4"
-                            >
-                                <i class="fas fa-magic mr-1 sm:mr-2"></i>Generate Link
-                                <i class="fas fa-candy-cane ml-1 sm:ml-2"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Result Section -->
+                <div class="create-panel">
+                    <div class="panel-heading"><div><span class="panel-kicker">YOUR SNOWDROP SPACE</span><h3>Create your link</h3></div><span class="panel-step">01 <i class="fas fa-arrow-right"></i></span></div>
+                    <label for="username">Choose your username</label>
+                    <div class="username-field"><span><i class="fas fa-at"></i></span><input type="text" id="username" placeholder="e.g. FestiveFriend" autocomplete="username" /></div>
+                    <p class="field-hint"><i class="fas fa-info-circle"></i> Keep it short, memorable and easy to share.</p>
+                    <button onclick="generateLink()" class="create-submit"><span class="submit-icon"><i class="fas fa-wand-magic-sparkles"></i></span> Generate my link <i class="fas fa-arrow-right submit-arrow"></i></button>
+                    <div class="panel-foot"><i class="fas fa-lock"></i> Your private dashboard is protected by a secret key.</div>
                     <div id="resultSection" class="hidden frosted-glass rounded-xl sm:rounded-2xl p-3 sm:p-4 md:p-6 border border-green-500/30 scrollbar-thin overflow-y-auto max-h-[80vh]">
                         <h3 class="fancy-font responsive-text-lg sm:text-xl md:text-2xl font-bold text-white mb-4 sm:mb-5 md:mb-6 text-center">
                             <i class="fas fa-check-circle mr-1 sm:mr-2 text-green-400"></i>Links Ready!
@@ -477,73 +527,16 @@
                         </div>
                     </div>
                 </div>
-            </div>
-
-            <!-- How It Works -->
-            <div class="mt-6 sm:mt-8 md:mt-12 frosted-glass rounded-xl sm:rounded-2xl md:rounded-3xl p-4 sm:p-6 md:p-8 relative overflow-hidden">
-                <!-- Decorative corner ornaments (hidden on small screens) -->
-                <div class="hidden sm:block absolute top-0 left-0 w-12 h-12 md:w-16 md:h-16 -translate-x-6 -translate-y-6 md:-translate-x-8 md:-translate-y-8">
-                    <div class="w-full h-full rounded-full christmas-red opacity-20"></div>
+            </section>
+            <section id="how-it-works" class="steps-section">
+                <div class="section-heading"><div class="eyebrow"><span></span> THREE SIMPLE STEPS</div><h2>From link to <em>little surprises.</em></h2></div>
+                <div class="steps-grid">
+                    <article class="step-card"><span class="step-number">01</span><div class="step-icon"><i class="fas fa-link"></i></div><h3>Create your link</h3><p>Pick a username and get your own personal message link.</p></article>
+                    <article class="step-card"><span class="step-number">02</span><div class="step-icon"><i class="fas fa-paper-plane"></i></div><h3>Share it around</h3><p>Post it on your socials or send it directly to your friends.</p></article>
+                    <article class="step-card"><span class="step-number">03</span><div class="step-icon"><i class="fas fa-envelope-open-text"></i></div><h3>Read your notes</h3><p>Open your private dashboard and discover what people sent.</p></article>
                 </div>
-                <div class="hidden sm:block absolute bottom-0 right-0 w-12 h-12 md:w-16 md:h-16 translate-x-6 translate-y-6 md:translate-x-8 md:translate-y-8">
-                    <div class="w-full h-full rounded-full christmas-green opacity-20"></div>
-                </div>
-                
-                <h3 class="fancy-font responsive-text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold text-red-500 mb-4 sm:mb-6 md:mb-8 text-center">
-                    <i class="fas fa-question-circle mr-2 text-green-300"></i>How It Works
-                    <i class="fas fa-snowflake ml-2 text-blue-300"></i>
-                </h3>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 md:gap-6 lg:gap-8">
-                    <div class="text-center p-3 sm:p-4 md:p-6 rounded-xl sm:rounded-2xl frosted-glass transform hover:scale-105 transition-transform duration-300">
-                        <div class="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full christmas-red flex items-center justify-center mx-auto mb-3 sm:mb-4 md:mb-6">
-                            <i class="fas fa-link text-lg sm:text-xl md:text-2xl text-white"></i>
-                        </div>
-                        <h4 class="fancy-font responsive-text-base sm:text-lg md:text-xl font-bold text-red-300 mb-2 sm:mb-3">1. Create Link</h4>
-                        <p class="text-red-500 italic responsive-text-xs sm:text-sm">Generate unique festive link</p>
-                    </div>
-                    <div class="text-center p-3 sm:p-4 md:p-6 rounded-xl sm:rounded-2xl frosted-glass transform hover:scale-105 transition-transform duration-300">
-                        <div class="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full christmas-green flex items-center justify-center mx-auto mb-3 sm:mb-4 md:mb-6">
-                            <i class="fas fa-share text-lg sm:text-xl md:text-2xl text-white"></i>
-                        </div>
-                        <h4 class="fancy-font responsive-text-base sm:text-lg md:text-xl font-bold text-green-300 mb-2 sm:mb-3">2. Share</h4>
-                        <p class="text-green-500 italic responsive-text-xs sm:text-sm">Share for holiday wishes</p>
-                    </div>
-                    <div class="text-center p-3 sm:p-4 md:p-6 rounded-xl sm:rounded-2xl frosted-glass transform hover:scale-105 transition-transform duration-300">
-                        <div class="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full bg-gradient-to-br from-amber-600 to-amber-800 flex items-center justify-center mx-auto mb-3 sm:mb-4 md:mb-6">
-                            <i class="fas fa-envelope text-lg sm:text-xl md:text-2xl text-white"></i>
-                        </div>
-                        <h4 class="fancy-font responsive-text-base sm:text-lg md:text-xl font-bold text-amber-300 mb-2 sm:mb-3">3. Receive</h4>
-                        <p class="text-amber-300 italic responsive-text-xs sm:text-sm">View private messages</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Festive Use Cases -->
-            <div class="mt-6 sm:mt-8 md:mt-12 bg-gradient-to-r from-red-900/20 via-green-900/20 to-red-900/20 rounded-xl sm:rounded-2xl md:rounded-3xl p-4 sm:p-6 md:p-8">
-                <h3 class="fancy-font responsive-text-lg sm:text-xl md:text-2xl font-bold text-white mb-3 sm:mb-4 md:mb-6 text-center">
-                    <i class="fas fa-candy-cane mr-2 text-red-400"></i>
-                    Perfect For
-                    <i class="fas fa-snowman ml-2 text-blue-300"></i>
-                </h3>
-                <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 md:gap-4">
-                    <div class="text-center p-2 sm:p-3 md:p-4 bg-white/5 rounded-lg sm:rounded-xl">
-                        <i class="fas fa-user-secret text-lg sm:text-xl md:text-2xl text-green-300 mb-1 sm:mb-2"></i>
-                        <p class="text-red-400 italic responsive-text-xs sm:text-sm">Secret Santa</p>
-                    </div>
-                    <div class="text-center p-2 sm:p-3 md:p-4 bg-white/5 rounded-lg sm:rounded-xl">
-                        <i class="fas fa-heart text-lg sm:text-xl md:text-2xl text-red-300 mb-1 sm:mb-2"></i>
-                        <p class="text-red-500 italic responsive-text-xs sm:text-sm">Compliments</p>
-                    </div>
-                    <div class="text-center p-2 sm:p-3 md:p-4 bg-white/5 rounded-lg sm:rounded-xl">
-                        <i class="fas fa-gift text-lg sm:text-xl md:text-2xl text-amber-300 mb-1 sm:mb-2"></i>
-                        <p class="text-red-500 italic responsive-text-xs sm:text-sm">Holiday Wishes</p>
-                    </div>
-                    <div class="text-center p-2 sm:p-3 md:p-4 bg-white/5 rounded-lg sm:rounded-xl">
-                        <i class="fas fa-star text-lg sm:text-xl md:text-2xl text-yellow-300 mb-1 sm:mb-2"></i>
-                        <p class="text-red-500 italic responsive-text-xs sm:text-sm">New Year</p>
-                    </div>
-                </div>
-            </div>
+            </section>
+            <section class="closing-banner"><div><span class="eyebrow">A NOTE CAN CHANGE A DAY</span><h2>Make someone’s day.<br><em>Or let them make yours.</em></h2></div><a href="#create">Create your link <i class="fas fa-arrow-up"></i></a></section>
         </main>
             <!-- Saved Links Section -->
             <div id="savedLinksSection" class="mt-6 sm:mt-8 md:mt-12 frosted-glass rounded-xl sm:rounded-2xl md:rounded-3xl p-4 sm:p-6 md:p-8 hidden text-red-500">
@@ -566,7 +559,7 @@
                     </button>
                 </div>
                 
-                <div id="savedLinksList" class="space-y-3 max-h-96 overflow-y-auto scrollbar-thin pr-2 bg-red-500">
+                <div id="savedLinksList" class="space-y-3 max-h-96 overflow-y-auto scrollbar-thin pr-2">
                     <!-- Saved links will be loaded here -->
                 </div>
                 
