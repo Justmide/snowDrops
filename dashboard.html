@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-    <title>Snowdrop Dashboard | Your Inbox</title>
+    <title>Your Inbox | Snowdrop</title>
     <meta name="description" content="Manage your Snowdrop anonymous message inbox.">
     <meta name="theme-color" content="#0b1715">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -273,7 +273,50 @@
         #refreshButton{border-radius:999px!important}
         @media(max-width:640px){.dashboard-intro{border-radius:17px!important}.stats-card{border-radius:14px!important}}
 
-    </style>
+    
+:root{--dbg:#0b1714;--dline:rgba(232,204,150,.16);--dtext:#fff9ed;--dmuted:#aebdb2;--dgold:#e8cc96}
+body.dashboard-bg{background:radial-gradient(ellipse at 8% 0%,rgba(189,89,100,.13),transparent 31%),radial-gradient(ellipse at 92% 48%,rgba(126,170,143,.12),transparent 36%),var(--dbg)!important;color:var(--dtext)!important}
+.container{max-width:1160px!important;padding:0 clamp(14px,3.5vw,32px) 54px!important}
+.dashboard-nav{height:78px!important;margin-bottom:32px!important;border-color:var(--dline)!important}
+.dashboard-nav .page-brand{font-size:1.2rem!important}.dashboard-nav-actions{gap:12px!important}
+.dash-nav-link{color:#c2cec4;text-decoration:none;font:600 .82rem Inter,system-ui,sans-serif;padding:10px 13px;border-radius:999px}
+.dash-nav-link:hover{background:rgba(255,255,255,.07);color:var(--dgold)}
+.private-label{font-size:.72rem!important}.new-link-action{border-radius:999px!important;padding:11px 17px!important;background:linear-gradient(110deg,#e8cc96,#d8b477)!important}
+.dashboard-intro{border-radius:24px!important;padding:clamp(23px,4vw,38px)!important;margin-bottom:24px!important;background:linear-gradient(120deg,rgba(34,62,49,.96),rgba(19,39,31,.96))!important;border:1px solid rgba(232,204,150,.19)!important;box-shadow:0 24px 70px rgba(0,0,0,.2)!important}
+.dashboard-intro>div{text-align:left!important}
+.dash-welcome{display:flex;align-items:flex-end;justify-content:space-between;gap:25px;text-align:left!important}
+.dash-welcome-copy{min-width:0}.dash-eyebrow{display:inline-flex;gap:8px;color:#e8cc96!important;font:750 .67rem Inter,system-ui,sans-serif!important;letter-spacing:.16em}
+.dash-welcome h1{margin:13px 0 8px!important;font:750 clamp(2rem,5vw,3.6rem)/1.02 Inter,system-ui,sans-serif!important;letter-spacing:-.065em!important}
+.dash-welcome h1 span{color:#e8cc96!important}.dash-welcome-copy>p{margin:0;color:#b4c2b7!important;font:400 .93rem/1.6 Inter,system-ui,sans-serif!important}
+.dash-welcome-meta{display:flex;flex-direction:column;gap:10px;flex:0 0 auto}
+.dash-welcome-meta span{display:flex;align-items:center;gap:9px;color:#d6e0d6!important;font:600 .78rem Inter,system-ui,sans-serif!important}
+.dash-welcome-meta i{color:#e8cc96}
+#statsCards{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important;margin:0 0 22px!important}
+.stats-card{background:linear-gradient(145deg,rgba(28,51,42,.97),rgba(17,35,28,.97))!important;border:1px solid var(--dline)!important;border-radius:19px!important;padding:21px!important;box-shadow:0 12px 35px rgba(0,0,0,.12)!important;min-width:0}
+.stats-card h3{font:750 clamp(1.6rem,3vw,2.5rem) Inter,system-ui,sans-serif!important;color:var(--dtext)!important;letter-spacing:-.05em}
+.stats-card p{color:var(--dmuted)!important;font:500 .8rem Inter,system-ui,sans-serif!important}
+.snowdrop-bg{background:linear-gradient(145deg,rgba(24,45,36,.97),rgba(15,31,25,.98))!important;border:1px solid var(--dline)!important;border-radius:23px!important;box-shadow:0 20px 65px rgba(0,0,0,.17)!important;padding:clamp(17px,3vw,28px)!important}
+#inboxSection h2,#shareSection h3{font:700 clamp(1.15rem,2.5vw,1.55rem) Inter,system-ui,sans-serif!important;letter-spacing:-.04em;color:var(--dtext)!important}
+#inboxSection h2 i,#shareSection .rounded-full i{color:var(--dgold)!important}
+#inboxSection p,#shareSection p{color:var(--dmuted)!important;font:400 .83rem/1.6 Inter,system-ui,sans-serif!important}
+#refreshButton,#inboxSection button[onclick="exportMessages()"],#inboxSection button[onclick="confirmDeleteAll()"]{border-radius:999px!important;padding:10px 15px!important;font:650 .78rem Inter,system-ui,sans-serif!important}
+#refreshButton{background:rgba(183,213,194,.13)!important;color:#d8eadb!important;border:1px solid rgba(183,213,194,.22)!important}
+#inboxSection button[onclick="exportMessages()"]{background:rgba(232,204,150,.13)!important;color:#f1d9aa!important;border:1px solid var(--dline)!important}
+#inboxSection button[onclick="confirmDeleteAll()"]{background:rgba(189,89,100,.12)!important;color:#f0b8bd!important;border:1px solid rgba(189,89,100,.24)!important}
+#messagesContainer{max-height:720px!important;overflow-y:auto!important;padding:3px!important}
+.message-card{background:rgba(255,255,255,.045)!important;border:1px solid rgba(232,204,150,.13)!important;border-radius:18px!important;padding:20px!important;margin:0 0 13px!important;box-shadow:none!important}
+.message-card .fancy-font{font-family:Inter,system-ui,sans-serif!important}
+#pagination{gap:12px!important}#pagination button{border:1px solid var(--dline)!important;border-radius:999px!important;padding:10px 16px!important}
+#shareLink{background:rgba(5,16,12,.48)!important;border:1px solid var(--dline)!important;border-radius:12px!important;padding:13px 15px!important;color:#f5eddd!important;font:500 .86rem ui-monospace,monospace!important}
+#shareSection button[onclick="copyShareLink()"],#shareSection button[onclick="shareToSocial()"]{border-radius:999px!important;padding:11px 17px!important;font:700 .8rem Inter,system-ui,sans-serif!important}
+#shareSection button[onclick="copyShareLink()"]{background:linear-gradient(110deg,#e8cc96,#d8b477)!important;color:#1b2a21!important}
+#shareSection button[onclick="shareToSocial()"]{background:rgba(183,213,194,.14)!important;color:#d8eadb!important;border:1px solid rgba(183,213,194,.22)!important}
+@media(max-width:900px){#statsCards{grid-template-columns:repeat(2,minmax(0,1fr))!important}.dash-nav-link{display:none}}
+@media(max-width:700px){.dash-welcome{align-items:flex-start;flex-direction:column;gap:18px}.dash-welcome-meta{gap:8px}}
+@media(max-width:640px){.dashboard-nav{height:auto!important;min-height:68px;padding:12px 0!important;margin-bottom:20px!important}.dashboard-nav-actions{gap:7px!important}.private-label{font-size:0!important}.private-label i{font-size:1rem}.new-link-action{padding:9px 12px!important;font-size:.72rem!important}.dashboard-intro{border-radius:19px!important;padding:21px!important}.dash-welcome h1{font-size:1.7rem!important}.dash-welcome-meta{width:100%}#statsCards{gap:9px!important;margin-bottom:15px!important}.stats-card{padding:14px!important;border-radius:15px!important}.snowdrop-bg{padding:15px!important;border-radius:18px!important}#inboxSection>div:first-child{align-items:stretch!important}#inboxSection>div:first-child>div:last-child{width:100%}#inboxSection>div:first-child>div:last-child button{flex:1;min-width:0}.message-card{padding:15px!important}#messagesContainer{max-height:none!important}#shareSection .flex.gap-2{width:100%}#shareSection .flex.gap-2 button{flex:1}}
+@media(max-width:390px){.dashboard-nav .page-brand{font-size:1rem!important}.new-link-action{font-size:.67rem!important;padding:8px 10px!important}.stats-card{padding:11px!important}.stats-card p{font-size:.72rem!important}.message-card{padding:12px!important}}
+
+</style>
 </head>
 <body class="dashboard-bg text-gray-100 relative overflow-x-hidden">
     <!-- Animated Snowflakes -->
@@ -284,7 +327,7 @@
         <header class="dashboard-top">
             <nav class="dashboard-nav">
                 <a class="page-brand" href="index.html"><span class="brand-icon"><i class="fas fa-snowflake"></i></span> snowdrop<span>.</span></a>
-                <div class="dashboard-nav-actions">
+                <div class="dashboard-nav-actions"><a class="dash-nav-link" href="#inboxSection">Inbox</a><a class="dash-nav-link" href="#shareSection">Share</a>
                     <span class="private-label"><i class="fas fa-lock"></i> Private dashboard</span>
                     <a href="index.html" class="new-link-action"><i class="fas fa-plus"></i> New link</a>
                 </div>
@@ -302,7 +345,7 @@
             </div>
 
             <!-- Messages Section -->
-            <div class="snowdrop-bg rounded-lg sm:rounded-xl md:rounded-2xl lg:rounded-3xl p-3 sm:p-4 md:p-5 lg:p-6 mb-4 sm:mb-6 md:mb-8 border border-blue-500/20 shadow-lg sm:shadow-xl md:shadow-2xl">
+            <section id="inboxSection" class="snowdrop-bg rounded-lg sm:rounded-xl md:rounded-2xl lg:rounded-3xl p-3 sm:p-4 md:p-5 lg:p-6 mb-4 sm:mb-6 md:mb-8 border border-blue-500/20 shadow-lg sm:shadow-xl md:shadow-2xl">
                 <!-- Section Header -->
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4 sm:mb-5 md:mb-6">
                     <div>
@@ -311,7 +354,7 @@
                         </h2>
                         <p class="text-gray-400 italic responsive-text-xs sm:text-sm">
                             <i class="fas fa-snowflake text-blue-400 mr-1 sm:mr-2"></i>
-                            Messages delivered by Santa's helpers
+                            Your anonymous notes, all in one place
                         </p>
                     </div>
                     <div class="flex flex-wrap gap-2 w-full sm:w-auto">
@@ -378,18 +421,18 @@
                         <i class="fas fa-chevron-right text-xs sm:text-sm"></i>
                     </button>
                 </div>
-            </div>
+            </section>
 
             <!-- Share Section -->
-            <div class="snowdrop-bg rounded-lg sm:rounded-xl md:rounded-2xl p-3 sm:p-4 md:p-5 border border-green-500/20 shadow-lg sm:shadow-xl mb-4 sm:mb-6 md:mb-8">
+            <section id="shareSection" class="snowdrop-bg rounded-lg sm:rounded-xl md:rounded-2xl p-3 sm:p-4 md:p-5 border border-green-500/20 shadow-lg sm:shadow-xl mb-4 sm:mb-6 md:mb-8">
                 <div class="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
                     <div class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full santa-green flex items-center justify-center">
                         <i class="fas fa-share-alt text-white text-sm sm:text-base md:text-lg"></i>
                     </div>
                     <div>
-                        <h3 class="fancy-font responsive-text-base sm:text-lg md:text-xl font-bold text-white">Share Your Workshop Link</h3>
+                        <h3 class="fancy-font responsive-text-base sm:text-lg md:text-xl font-bold text-white">Your personal message link</h3>
                         <p class="text-gray-400 responsive-text-xs sm:text-sm italic">
-                            Invite others to leave secret messages
+                            Share it anywhere and start receiving messages
                         </p>
                     </div>
                 </div>
@@ -449,7 +492,7 @@
                         </div>
                     </div>
                 </div>
-            </div>
+            </section>
 
             <!-- Quick Actions -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 mb-4 sm:mb-6 md:mb-8">
@@ -461,9 +504,9 @@
                         <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full santa-green flex items-center justify-center group-hover:scale-110 transition-transform">
                             <i class="fas fa-plus text-white text-sm sm:text-base"></i>
                         </div>
-                        <h4 class="fancy-font responsive-text-base sm:text-lg font-bold text-white">New Workshop</h4>
+                        <h4 class="fancy-font responsive-text-base sm:text-lg font-bold text-white">Create another link</h4>
                     </div>
-                    <p class="text-gray-400 responsive-text-xs sm:text-sm">Create another secret message workshop</p>
+                    <p class="text-gray-400 responsive-text-xs sm:text-sm">Start a fresh anonymous inbox</p>
                 </button>
                 
                 <button 
