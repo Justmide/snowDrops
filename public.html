@@ -247,6 +247,57 @@
             .public-hero>p{font-size:.84rem}
         }
 
+    
+        /* Snowdrop signature: soft candy-glass, winter sparkle and floating bubbles */
+        :root{--sd-berry:#b84f59;--sd-berry-dark:#793740;--sd-pine:#10251f;--sd-ice:#dff0e8;--sd-snow:#fffaf0;--sd-gold:#e4c68d;--sd-glass:rgba(255,250,240,.075)}
+        body{isolation:isolate}
+        body:before,body:after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(2px);opacity:.45}
+        body:before{width:clamp(180px,28vw,380px);height:clamp(180px,28vw,380px);top:10%;left:-9%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.22),rgba(190,226,213,.08) 35%,rgba(184,79,89,.12) 65%,transparent 72%);animation:sdBubbleFloat 13s ease-in-out infinite alternate}
+        body:after{width:clamp(210px,32vw,440px);height:clamp(210px,32vw,440px);right:-12%;bottom:4%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.2),rgba(228,198,141,.1) 38%,rgba(184,79,89,.1) 65%,transparent 72%);animation:sdBubbleFloat 17s ease-in-out infinite alternate-reverse}
+        @keyframes sdBubbleFloat{0%{transform:translate3d(0,0,0) scale(.94)}50%{transform:translate3d(18px,-22px,0) scale(1.04)}100%{transform:translate3d(-12px,15px,0) scale(1)}}
+        @keyframes sdSnowDrift{0%{transform:translate3d(0,-8px,0) rotate(0);opacity:.12}50%{opacity:.45}100%{transform:translate3d(14px,18px,0) rotate(18deg);opacity:.12}}
+        @keyframes sdSoftPop{0%{transform:translateY(8px) scale(.985);opacity:0}100%{transform:translateY(0) scale(1);opacity:1}}
+        @keyframes sdGlowPulse{0%,100%{box-shadow:0 0 0 0 rgba(228,198,141,0)}50%{box-shadow:0 0 0 7px rgba(228,198,141,.07)}}
+        .snow-nav,.page-nav,.dashboard-nav{position:relative}
+        .brand-mark,.brand-icon{box-shadow:0 5px 18px rgba(228,198,141,.22);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+        .brand:hover .brand-mark,.page-brand:hover .brand-icon{transform:rotate(-12deg) scale(1.08);box-shadow:0 8px 25px rgba(228,198,141,.32)}
+        .create-panel,main.max-w-3xl>div:first-child,.dashboard-intro,.snowdrop-bg,.stats-card,.message-card{position:relative;overflow:hidden;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+        .create-panel:before,main.max-w-3xl>div:first-child:before,.dashboard-intro:before,.snowdrop-bg:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.09),transparent 34%,transparent 68%,rgba(228,198,141,.045));}
+        .create-panel,.message-card,.stats-card{transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+        .create-panel{border:1px solid rgba(228,198,141,.22)!important;box-shadow:0 24px 75px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.08)!important}
+        .create-panel:hover{border-color:rgba(228,198,141,.42)!important;box-shadow:0 28px 85px rgba(0,0,0,.28),0 0 35px rgba(184,79,89,.08)!important}
+        .create-submit,#sendButton,.nav-cta,.new-link-action{position:relative;overflow:hidden;transition:transform .22s ease,filter .22s ease,box-shadow .22s ease}
+        .create-submit:before,#sendButton:before,.nav-cta:before,.new-link-action:before{content:"";position:absolute;inset:-40% auto -40% -55%;width:35%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.34),transparent);transition:left .55s ease}
+        .create-submit:hover:before,#sendButton:hover:before,.nav-cta:hover:before,.new-link-action:hover:before{left:125%}
+        .create-submit:hover,#sendButton:hover,.nav-cta:hover,.new-link-action:hover{transform:translateY(-2px);filter:saturate(1.08);box-shadow:0 9px 25px rgba(184,79,89,.18)}
+        .create-submit:active,#sendButton:active,.nav-cta:active,.new-link-action:active{transform:translateY(0) scale(.985)}
+        .hero-copy,.public-hero,.dashboard-intro{animation:sdSoftPop .7s both}
+        .hero-copy:after{content:"✦  ·  ❄  ·  ✧";display:block;margin-top:26px;color:rgba(228,198,141,.6);font-size:.8rem;letter-spacing:.5em;animation:sdSnowDrift 6s ease-in-out infinite alternate}
+        .hero-trust span{border:1px solid rgba(228,198,141,.15);background:rgba(255,250,240,.035);padding:7px 11px;border-radius:999px}
+        .hero-trust span i{color:var(--sd-gold)}
+        .panel-kicker,.public-kicker{color:#e6c99a!important}
+        .panel-step{border-radius:999px!important;background:rgba(184,79,89,.13)!important;border:1px solid rgba(184,79,89,.2)}
+        .nav-cta{box-shadow:0 7px 22px rgba(184,79,89,.15)}
+        .public-hero h1 em{color:#e5c89a!important}
+        #messageText{transition:border-color .25s,box-shadow .25s,background .25s}
+        #messageText:focus{box-shadow:0 0 0 4px rgba(184,79,89,.13),0 10px 30px rgba(0,0,0,.12)!important;border-color:rgba(228,198,141,.65)!important}
+        .stats-card:hover,.message-card:hover{transform:translateY(-3px);border-color:rgba(228,198,141,.3)!important;box-shadow:0 12px 32px rgba(0,0,0,.18)!important}
+        .dashboard-intro{border-color:rgba(228,198,141,.22)!important;box-shadow:0 20px 60px rgba(0,0,0,.16)}
+        .snowdrop-bg{border-color:rgba(228,198,141,.16)!important}
+        ::selection{background:rgba(184,79,89,.45);color:#fffaf0}
+        :focus-visible{outline:2px solid #e4c68d!important;outline-offset:3px}
+        @media(hover:none){.create-panel:hover,.stats-card:hover,.message-card:hover{transform:none}}
+        @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+        .page-nav{border-color:rgba(228,198,141,.16)}
+        .public-hero{position:relative}
+        .public-hero:after{content:"✧";position:absolute;right:8%;top:4%;font-size:2rem;color:rgba(228,198,141,.45);animation:sdSnowDrift 5s ease-in-out infinite}
+        main.max-w-3xl>div:first-child{border-color:rgba(228,198,141,.2)!important;box-shadow:0 25px 75px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.08)!important}
+        #sendButton{border-radius:999px!important}
+        .nav-home{border-radius:999px!important;transition:background .2s,border-color .2s,transform .2s}
+        .nav-home:hover{background:rgba(228,198,141,.1);border-color:rgba(228,198,141,.35);transform:translateY(-2px)}
+        @media(max-width:600px){.public-hero:after{right:3%;font-size:1.4rem}}
+
     </style>
 </head>
 <body class="gradient-bg min-h-screen text-white relative overflow-x-hidden">
