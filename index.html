@@ -251,6 +251,28 @@
             *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; transition-duration:.01ms!important; }
         }
 
+    
+        /* Refine the create-link panel: keep gold as a subtle accent, not a full gold block */
+        .generate-bg {
+            color:#f7f4ec!important;
+            background:
+                radial-gradient(ellipse at 12% 0%,rgba(216,185,120,.10),transparent 42%),
+                linear-gradient(145deg,rgba(24,65,52,.98),rgba(12,39,32,.98))!important;
+            border:1px solid rgba(216,185,120,.20)!important;
+            box-shadow:0 22px 60px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.07)!important;
+        }
+        .generate-bg h2,.generate-bg h3,.generate-bg h4,
+        .generate-bg label,.generate-bg p { color:#f3eee2!important; }
+        .generate-bg .text-amber-300,.generate-bg .text-amber-400 { color:#dfc58f!important; }
+        .generate-bg .text-white\/70 { color:rgba(247,244,236,.72)!important; }
+        .generate-bg input { background:rgba(4,18,15,.48)!important; }
+        .generate-bg .christmas-red { background:linear-gradient(135deg,#a94b45,#79332f)!important; }
+        .generate-bg .christmas-green { background:linear-gradient(135deg,#28624c,#174333)!important; }
+        .generate-bg .bg-gradient-to-br.from-amber-600 { background:linear-gradient(135deg,#b79a60,#80683e)!important; }
+        @media (max-width:640px) {
+            .generate-bg { border-radius:20px!important; }
+        }
+
     </style>
 </head>
 <body class="gradient-bg min-h-screen text-white relative overflow-x-hidden">
